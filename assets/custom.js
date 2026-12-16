@@ -301,3 +301,129 @@
         start();
     }
 })();
+
+/* ------------------------------------------------------------------ *
+ * "Book PDF" button in the navigation bar, and on a section's pages a  *
+ * "Section PDF" button before it.                                      *
+ *                                                                      *
+ * Copied (December 2026) from the MATH 53 notes, so that the MATH 13,  *
+ * 14 and 53 books offer their PDFs the same way; keep the copies       *
+ * alike.  scripts/build-site.sh puts the book's PDF, and one PDF per   *
+ * section (scripts/split_section_pdfs.py), beside the HTML pages and   *
+ * writes pdfs.json there:                                              *
+ *                                                                      *
+ *   { "book": {"pdf", "title", "pages"},                               *
+ *     "sections": { page name: {"pdf", "number", "title", "pages"} } } *
+ *                                                                      *
+ * Every chunked page of the book sits at the root of its folder, so    *
+ * the relative addresses resolve from all of them.  Without pdfs.json  *
+ * (a plain `pretext build web`, or a deploy whose PDF failed) there    *
+ * are no buttons; nor on a page opened straight off disk, where        *
+ * fetch() cannot read files.  The icon is inline SVG, not a Material   *
+ * Symbols codepoint, so it cannot come out as tofu if the icon font is *
+ * unavailable.                                                         *
+ * ------------------------------------------------------------------ */
+(function () {
+    var LIST = "pdfs.json";
+    var ICON =
+        '<svg viewBox="0 0 24 24" width="18" height="18" focusable="false" ' +
+        'aria-hidden="true"><path fill="currentColor" d="M6 2h7l5 5v13a2 2 0 0 ' +
+        '1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm6.5 1.5V8H17l-4.5-4.5zM12 10.5' +
+        'a.75.75 0 0 0-.75.75v3.19l-1.22-1.22a.75.75 0 1 0-1.06 1.06l2.5 2.5a' +
+        '.75.75 0 0 0 1.06 0l2.5-2.5a.75.75 0 1 0-1.06-1.06l-1.22 1.22v-3.19' +
+        'a.75.75 0 0 0-.75-.75z"/></svg>';
+
+    function pages(n) {
+        return n + (n === 1 ? " page" : " pages");
+    }
+
+    function button(className, href, title, label, shortLabel) {
+        var a = document.createElement("a");
+        a.className = className + " button";
+        a.href = href;
+        a.title = title;
+        // A new tab, so a reader midway through a section does not lose
+        // their place to the browser's PDF viewer.
+        a.target = "_blank";
+        a.rel = "noopener";
+
+        var icon = document.createElement("span");
+        icon.className = "icon";
+        icon.setAttribute("aria-hidden", "true");
+        icon.innerHTML = ICON;
+        a.appendChild(icon);
+
+        var name = document.createElement("span");
+        name.className = "name";
+        name.textContent = label;
+        a.appendChild(name);
+
+        if (shortLabel) {
+            var short = document.createElement("span");
+            short.className = "short";
+            short.setAttribute("aria-hidden", "true");
+            short.textContent = shortLabel;
+            a.appendChild(short);
+        }
+        return a;
+    }
+
+    // Just before the Prev/Up/Next group, which is pinned to the right.
+    function insert(contents, a) {
+        var tree = contents.querySelector(".treebuttons");
+        if (tree) {
+            contents.insertBefore(a, tree);
+        } else {
+            contents.appendChild(a);
+        }
+    }
+
+    function addButtons(list) {
+        var contents = document.querySelector("#ptx-navbar .ptx-navbar-contents");
+        if (!contents || contents.querySelector(".pdf-button")) return;
+
+        var page = window.location.pathname.split("/").pop() || "index.html";
+        try {
+            page = decodeURIComponent(page);
+        } catch (e) {
+            /* leave it as it is */
+        }
+        var section = list.sections && list.sections[page];
+        if (section) {
+            insert(contents, button(
+                "pdf-button section-pdf-button", section.pdf,
+                "Download Section " + section.number + ", " + section.title +
+                    ", as a PDF (" + pages(section.pages) + "), to print or annotate",
+                "Section PDF", section.number));
+        }
+        var book = list.book;
+        if (book && book.pdf) {
+            insert(contents, button(
+                "pdf-button", book.pdf,
+                "Download " + (book.title || "the whole book") + " as a PDF" +
+                    (book.pages ? " (" + pages(book.pages) + ")" : "") +
+                    ", to print or annotate. Updated whenever the notes are.",
+                "Book PDF"));
+        }
+    }
+
+    function start() {
+        if (window.location.protocol === "file:" || typeof fetch !== "function") return;
+        fetch(LIST, { cache: "no-cache" })
+            .then(function (r) {
+                return r.ok ? r.json() : null;
+            })
+            .then(function (list) {
+                if (list) addButtons(list);
+            })
+            .catch(function () {
+                /* no PDFs built here: leave the navbar as it was */
+            });
+    }
+
+    if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", start);
+    } else {
+        start();
+    }
+})();

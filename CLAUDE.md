@@ -2,8 +2,8 @@
 
 This repo is the MATH 14 (Calculus IV, SCU) completed lecture-notes book,
 published to https://mahmadi-ops.github.io/MATH-14/ by
-`.github/workflows/pretext-deploy.yml` on every push to `main` (web target
-only; this book has no PDF button). Page filenames on the site come from
+`.github/workflows/pretext-deploy.yml` on every push to `main` (the web
+book, with its PDFs beside it: see "PDFs" below). Page filenames on the site come from
 the `xml:id` of each section (e.g. `sec-parametrization.html`).
 
 Do **not** reorganize the book: no renaming files, no moving sections, no
@@ -14,6 +14,38 @@ Companion repos: `mahmadi-ops/MATH14-Skeletal` (the skeletal notes, the
 ten assignments, the four review sets, and solution release are posted
 from there, not here) and `mahmadi-ops/MATH14-Syllabus-Fall2026` (the
 syllabus; posting never touches it).
+
+## PDFs
+
+At the instructor's request (Dec 2026) this book can be downloaded as a
+PDF, whole or one section at a time, with the **Book PDF** and **Section
+PDF** buttons of the MATH 53 notes; the same code is in every MATH 13 and
+MATH 14 book, skeletal and completed, so keep the copies alike.
+`.github/workflows/pretext-deploy.yml` runs `scripts/build-site.sh`, which
+builds the web book as before, then the existing `print` target of
+`project.ptx` (left untouched), copies the PDF to `output/web/math14-course-notes.pdf`,
+and runs `scripts/split_section_pdfs.py`, which cuts it into
+`output/web/section-pdfs/<section id>.pdf` and writes `output/web/pdfs.json`
+(the book PDF, and every page of a section mapped to its file).
+
+- Sections do **not** start on a new page (the instructor's choice for the
+  completed notes, unlike the skeletal books), so on a page two sections
+  share, each section's file blanks out the other's part. The first
+  section of a chapter keeps the chapter heading and introduction.
+- Only posted sections are in the PDF, so a section's file appears on the
+  deploy that posts it and goes when it is unposted.
+- `xsl/custom-latex.xsl` gives each local video without a `@preview` the
+  play-button still (`assets/play-button.png`) in the PDF only, where
+  PreTeXt would otherwise print "BUG: PREVIEW NOT HANDLED"; the web
+  pages keep the video's own first frame.
+- `assets/custom.js` and `assets/custom.css` read `pdfs.json` and add the
+  **Book PDF** button to the navbar and, on a section's pages (its
+  subsections included), the outlined **Section PDF** button before it,
+  which shows the section number on phones. Without `pdfs.json` (a plain
+  `pretext build web`) there are none.
+- The PDF never blocks posting: if the print build fails, or LaTeX reports
+  an error, the web book deploys without PDFs and the log says why; the
+  split skips, with a warning, anything it cannot line up.
 
 ## The Posting Desk (MATH 14)
 

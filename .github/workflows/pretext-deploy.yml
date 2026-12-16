@@ -70,9 +70,16 @@ jobs:
       - name: check pretext
         run: pretext --version
 
-      # This book publishes the web target only; there is no PDF button.
-      - name: build web
-        run: pretext build web
+      # The web book, then the book PDF and one PDF per section for the
+      # navbar's "Book PDF" and "Section PDF" buttons (Dec 2026).  A PDF
+      # that fails to build is skipped with a warning; the web book deploys
+      # regardless.  The extra TeX memory is for the hundreds of TikZ
+      # pictures, which exhaust xelatex's default main memory.
+      - name: build site (web + PDFs)
+        run: scripts/build-site.sh
+        env:
+          extra_mem_top: "50000000"
+          extra_mem_bot: "20000000"
 
       - name: run deploy
         run: pretext deploy --no-push
