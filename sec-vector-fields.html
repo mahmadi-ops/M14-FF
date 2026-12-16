@@ -1,0 +1,2230 @@
+<!DOCTYPE html>
+<!--********************************************-->
+<!--*       Generated from PreTeXt source      *-->
+<!--*                                          *-->
+<!--*         https://pretextbook.org          *-->
+<!--*                                          *-->
+<!--********************************************-->
+<html lang="en-US" dir="ltr">
+<!--******************************************-->
+<!--*  Authored with PreTeXt                 *-->
+<!--*  pretextbook.org                       *-->
+<!--*  Theme: default-modern                 *-->
+<!--*  Palette:                              *-->
+<!--******************************************-->
+<head xmlns:og="http://ogp.me/ns#" xmlns:book="https://ogp.me/ns/book#">
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>Vector Fields and Line Integrals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+<link href="_static/pretext/css/theme.css" rel="stylesheet" type="text/css">
+<link href="_static/pretext/css/ol-markers.css" rel="stylesheet" type="text/css">
+<link rel="stylesheet" type="text/css" href="external/unnumbered-chapter.css">
+<link rel="stylesheet" type="text/css" href="external/custom.css">
+<script type="module">import { startMathJax } from './_static/pretext/js/dist/mathjax_startup.js';
+startMathJax({
+hasWebworkReps: false,
+hasSage: false,
+isReact: false,
+htmlPresentation: false,
+});
+</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script><meta name="Keywords" content="Authored in PreTeXt">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta property="og:type" content="book">
+<meta name="twitter:title" content="MATH 14: Calculus and Analytic Geometry IV">
+<meta property="og:title" content="MATH 14: Calculus and Analytic Geometry IV">
+<meta property="book:title" content="MATH 14: Calculus and Analytic Geometry IV">
+<meta name="twitter:card" content="summary">
+<script src="_static/pretext/js/jquery.min.js"></script><script src="_static/pretext/js/dist/pretext-core.js?v=2.44"></script><!--** eBookCongig is necessary to configure interactive       **-->
+<!--** Runestone components to run locally in reader's browser **-->
+<!--** No external communication:                              **-->
+<!--**     log level is 0, Runestone Services are disabled     **-->
+<script type="text/javascript">
+eBookConfig = {};
+eBookConfig.useRunestoneServices = false;
+eBookConfig.host = 'http://127.0.0.1:8000';
+eBookConfig.course = 'PTX_Course_Title_Here';
+eBookConfig.basecourse = 'PTX_Base_Course';
+eBookConfig.isLoggedIn = false;
+eBookConfig.email = '';
+eBookConfig.isInstructor = false;
+eBookConfig.logLevel = 0;
+eBookConfig.username = '';
+eBookConfig.readings = null;
+eBookConfig.activities = null;
+eBookConfig.downloadsEnabled = false;
+eBookConfig.allow_pairs = false;
+eBookConfig.enableScratchAC = false;
+eBookConfig.build_info = "";
+eBookConfig.python3 = null;
+eBookConfig.runestone_version = '8.4.6';
+eBookConfig.jobehost = '';
+eBookConfig.proxyuri_runs = '';
+eBookConfig.proxyuri_files = '';
+eBookConfig.enable_chatcodes =  false;
+</script>
+<!--*** Runestone Services ***-->
+<script src="_static/prefix-runtime.1efc9cb8a1f8a2d7.bundle.js"></script><script src="_static/prefix-23.7d27cb317c36911a.bundle.js"></script><script src="_static/prefix-runestone.aca9c30d77eb9bbd.bundle.js"></script><link rel="stylesheet" type="text/css" href="_static/prefix-runestone.52ceae47a9e6e8ed.css">
+<script src="_static/pretext/js/dist/diagcess/diagcess.js"></script><script src="_static/pretext/js/dist/lti_iframe_resizer.js"></script><script src="https://cdnjs.cloudflare.com/ajax/libs/lunr.js/2.3.9/lunr.min.js" integrity="sha512-4xUl/d6D6THrAnXAwGajXkoWaeMNwEKK4iNfq5DotEbLPAfk6FSxSP3ydNxqDgCw1c/0Z1Jg6L8h2j+++9BZmg==" crossorigin="anonymous" referrerpolicy="no-referrer"></script><script src="lunr-pretext-search-index.js" async=""></script><script src="_static/pretext/js/dist/pretext_search.js"></script><!--knowl.js code controls Sage Cells within knowls--><script>sagecellEvalName='Evaluate (Sage)';
+</script>
+</head>
+<body class="pretext book ignore-math">
+<a class="assistive" href="#ptx-content">Skip to main content</a><header id="ptx-masthead" class="ptx-masthead" role="banner"><div class="ptx-banner"><div class="title-container">
+<div class="heading ptx-banner-heading"><a href="math14.html"><span class="title">MATH 14: Calculus and Analytic Geometry IV</span></a></div>
+<p class="byline">Mehdi Ahmadi</p>
+</div></div></header><nav id="ptx-navbar" class="ptx-navbar navbar"><div class="ptx-navbar-contents">
+<button id="ptx-toc-toggle" type="button" aria-controls="ptx-sidebar" class="toc-toggle button" title="Contents"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5d2;</span><span class="name">Contents</span></button><div class="ptx-search-box">
+<div class="ptx-search-widget"><button id="ptx-search-button" type="button" class="ptx-search-button button" title="Search Book"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe8b6;</span><span class="name">Search Book</span></button></div>
+<dialog id="ptx-search-dialog" class="ptx-dialog ptx-search-dialog"><div class="ptx-search-dialog-controls">
+<input aria-label="Search term" id="ptx-search-terms" class="ptx-search-terms" type="text" name="terms" placeholder="Search terms"><button aria-label="Close" id="ptx-search-close" class="ptx-search-close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div id="ptx-search-status" class="ptx-search-status" aria-live="polite" aria-atomic="true"></div>
+<h2 class="heading ptx-search-results-heading">Search Results: </h2>
+<div id="ptx-search-empty" class="ptx-search-empty"><span>No results.</span></div>
+<ol id="ptx-search-results" class="ptx-search-results"></ol></dialog>
+</div>
+<span class="nav-other-controls"><button id="ptx-readability-options-button" class="ptx-readability-options-button button" title="Readability settings"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf6f1;</span><span class="name">Readability settings</span></button><dialog class="ptx-dialog ptx-readability-options-popup" id="ptx-readability-options-popup"><div class="ptx-readability-options-popup-controls">
+<h2 class="heading">Readability settings</h2>
+<button class="ptx-readability-options-close-button button" id="ptx-readability-options-close-button" title="Close"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cd;</span></button>
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-line-height"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe240;</span><span>Line height</span><output id="ptx-readability-line-height-value" for="ptx-readability-line-height">1.35</output></label><input type="range" id="ptx-readability-line-height" min="1.10" max="3" step="0.05" value="1.35">
+</div>
+<div class="ptx-readability-options-group">
+<label class="ptx-readability-slider-label" for="ptx-readability-font-size"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe245;</span><span>Content font size</span><output id="ptx-readability-font-size-value" for="ptx-readability-font-size">100%</output></label><input type="range" id="ptx-readability-font-size" min="0.8" max="1.5" step="0.05" value="1">
+</div>
+<fieldset class="ptx-readability-options-group ptx-readability-options-group-theme">
+<legend>Theme</legend>
+<label for="ptx-readability-theme-system"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-system" value="system"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe1ab;</span><span>System</span></label><label for="ptx-readability-theme-light"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-light" value="light"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe518;</span><span>Light</span></label><label for="ptx-readability-theme-dark"><input type="radio" name="ptx-readability-theme" id="ptx-readability-theme-dark" value="dark"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe51c;</span><span>Dark</span></label>
+</fieldset>
+<fieldset class="ptx-readability-options-group">
+<legend>Assistive technologies</legend>
+<label for="ptx-readability-accessible-permalinks"><input type="checkbox" id="ptx-readability-accessible-permalinks"><span>🔗</span><span>Expose permalinks</span></label>
+</fieldset>
+<div class="ptx-readability-options-group"><button type="button" class="ptx-readability-reset-button button" id="ptx-readability-reset-button"><span class="icon material-symbols-outlined" aria-hidden="true">&#xf053;</span><span class="name">Reset All</span></button></div></dialog></span><span class="treebuttons"><a class="previous-button button" href="sec-line-integrals.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="up-button button" href="ch-curves-and-fields.html" title="Up"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Up</span></a><a class="next-button button" href="section-conservative-fields.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a></span>
+</div></nav><div id="latex-macros" class="hidden-content process-math" style="display:none"><span class="process-math">\(\newcommand{\deriv}[2]{\displaystyle \frac{d#1}{d#2}}
+\newcommand{\real}{\Bbb R}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\lt}{&lt;}
+\newcommand{\gt}{&gt;}
+\newcommand{\amp}{&amp;}
+\definecolor{fillinmathshade}{gray}{0.9}
+\newcommand{\fillinmath}[1]{\mathchoice{\colorbox{fillinmathshade}{$\displaystyle     \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\textstyle        \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptstyle      \phantom{\,#1\,}$}}{\colorbox{fillinmathshade}{$\scriptscriptstyle\phantom{\,#1\,}$}}}
+\)</span></div>
+<div class="ptx-page">
+<div id="ptx-sidebar" role="complementary" class="ptx-sidebar"><nav id="ptx-toc" tabindex="-1" aria-label="Contents" class="ptx-toc depth3 focused" data-preexpanded-levels="0" data-max-levels="3"><ul class="structural toc-item-list contains-active">
+<li class="toc-item toc-frontmatter">
+<div class="toc-title-box"><a href="frontmatter.html" class="internal"><span class="title">Front Matter</span></a></div>
+<ul id="ptx-toc-group-frontmatter" class="structural toc-item-list">
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="intro.html" class="internal"><span class="title">Preface</span></a></div></li>
+<li class="toc-item toc-preface"><div class="toc-title-box"><a href="subsec-brain-map.html" class="internal"><span class="title">The big picture</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-chapter contains-active">
+<div class="toc-title-box"><a href="ch-curves-and-fields.html" class="internal"><span class="codenumber">1</span> <span class="title">Line Integrals</span></a></div>
+<ul class="structural toc-item-list contains-active" id="ptx-toc-group-ch-curves-and-fields">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-parametrization.html" class="internal"><span class="codenumber">1.1</span> <span class="title">Parametrization of Curves</span></a></div>
+<ul id="ptx-toc-group-sec-parametrization" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-parametrization.html#subsec-parametric-equations" class="internal"><span class="codenumber">1.1.1</span> <span class="title">Parametric Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-parametrization.html#subsec-parametrizing-examples" class="internal"><span class="codenumber">1.1.2</span> <span class="title">Some Examples of Parametrizing Curves</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-parametrization.html#subsec-intersection-collision" class="internal"><span class="codenumber">1.1.3</span> <span class="title">Intersection Points versus Collision Points</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-parametrization.html#subsec-curves-in-space" class="internal"><span class="codenumber">1.1.4</span> <span class="title">Curves in Space and Vector Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-parametrization.html#subsec-tangent-line-space-curve" class="internal"><span class="codenumber">1.1.5</span> <span class="title">Tangent Lines to Curves in Space</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-arc-length.html" class="internal"><span class="codenumber">1.2</span> <span class="title">Arc Length of a Curve</span></a></div>
+<ul id="ptx-toc-group-sec-arc-length" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-arc-length.html#subsec-arc-length-2d" class="internal"><span class="codenumber">1.2.1</span> <span class="title">Arc Length in 2D</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-arc-length.html#subsec-arc-length-3d" class="internal"><span class="codenumber">1.2.2</span> <span class="title">Arc Length in 3D</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-arc-length.html#subsec-cone-plane-activity" class="internal"><span class="codenumber">1.2.3</span> <span class="title">Activity: Where a Plane Slices a Cone</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="sec-line-integrals.html" class="internal"><span class="codenumber">1.3</span> <span class="title">Line Integrals</span></a></div>
+<ul id="ptx-toc-group-sec-line-integrals" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-line-integrals.html#subsec-scalar-line-integrals" class="internal"><span class="codenumber">1.3.1</span> <span class="title">Line Integrals of Scalar Functions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-line-integrals.html#subsec-line-integral-walls" class="internal"><span class="codenumber">1.3.2</span> <span class="title">A Geometric Interpretation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-line-integrals.html#subsec-line-integral-questions" class="internal"><span class="codenumber">1.3.3</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section contains-active">
+<div class="toc-title-box"><a href="sec-vector-fields.html" class="internal"><span class="codenumber">1.4</span> <span class="title">Vector Fields and Line Integrals</span></a></div>
+<ul class="structural toc-item-list active" id="ptx-toc-group-sec-vector-fields">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-vector-fields.html#subsec-vector-fields" class="internal"><span class="codenumber">1.4.1</span> <span class="title">Vector Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-vector-fields.html#subsec-work-reminder" class="internal"><span class="codenumber">1.4.2</span> <span class="title">Work (Reminder)</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-vector-fields.html#subsec-work-force-field" class="internal"><span class="codenumber">1.4.3</span> <span class="title">Work of a Force Field</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="sec-vector-fields.html#subsec-work-exploration" class="internal"><span class="codenumber">1.4.4</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-conservative-fields.html" class="internal"><span class="codenumber">1.5</span> <span class="title">Path Independence, Conservative Fields, and Potential Functions</span></a></div>
+<ul id="ptx-toc-group-section-conservative-fields" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-gradient-fields" class="internal"><span class="codenumber">1.5.1</span> <span class="title">A Brief Reminder (Gradient Fields)</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-conservative-definitions" class="internal"><span class="codenumber">1.5.2</span> <span class="title">Path Independence and Some Basic Definitions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-ftli" class="internal"><span class="codenumber">1.5.3</span> <span class="title">Line Integrals in Conservative Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-potential-function" class="internal"><span class="codenumber">1.5.4</span> <span class="title">Finding a Potential Function</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-conservative-gradient" class="internal"><span class="codenumber">1.5.5</span> <span class="title">Conservative Fields are Gradient Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-loop-property" class="internal"><span class="codenumber">1.5.6</span> <span class="title">The Loop Property of Conservative Fields</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-conservative-fields.html#sec-conservative-concept-check" class="internal"><span class="codenumber">1.5.7</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-multiple-integrals.html" class="internal"><span class="codenumber">2</span> <span class="title">Multiple Integrals</span></a></div>
+<ul id="ptx-toc-group-ch-multiple-integrals" class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-double-integrals-rectangles.html" class="internal"><span class="codenumber">2.1</span> <span class="title">Double and Iterated Integrals Over Rectangles</span></a></div>
+<ul id="ptx-toc-group-section-double-integrals-rectangles" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-rectangles.html#sec-area-under-curve-reminder" class="internal"><span class="codenumber">2.1.1</span> <span class="title">Reminder: Area Under <span class="process-math">\(y = f(x)\)</span> from <span class="process-math">\(x = a\)</span> to <span class="process-math">\(x = b\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-rectangles.html#sec-double-integrals-rectangles" class="internal"><span class="codenumber">2.1.2</span> <span class="title">Double Integrals Over Rectangles</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-rectangles.html#sec-iterated-integrals" class="internal"><span class="codenumber">2.1.3</span> <span class="title">Calculating Double Integrals as Iterated Integrals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-rectangles.html#sec-iterated-integral-substitution" class="internal"><span class="codenumber">2.1.4</span> <span class="title">An Iterated Integral Requiring Substitution and Integration by Parts</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-rectangles.html#subsec-double-integral-questions" class="internal"><span class="codenumber">2.1.5</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-double-integrals-general-regions.html" class="internal"><span class="codenumber">2.2</span> <span class="title">Double Integrals Over General Regions and Area by Double Integration</span></a></div>
+<ul id="ptx-toc-group-section-double-integrals-general-regions" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-general-regions.html#sec-general-regions-case1" class="internal"><span class="codenumber">2.2.1</span> <span class="title">Case I: Regions of the Form <span class="process-math">\(R = \{(x,y) : a \le x \le b,\ f_2(x) \le y \le f_1(x)\}\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-general-regions.html#sec-general-regions-case2" class="internal"><span class="codenumber">2.2.2</span> <span class="title">Case II: Regions of the Form <span class="process-math">\(R = \{(x,y) : c \le y \le d,\ g_1(y) \le x \le g_2(y)\}\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-general-regions.html#sec-tetrahedron-volume" class="internal"><span class="codenumber">2.2.3</span> <span class="title">Volume of a Tetrahedron</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-general-regions.html#sec-area-by-double-integration" class="internal"><span class="codenumber">2.2.4</span> <span class="title">Area by Double Integration</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-general-regions.html#subsec-general-regions-questions" class="internal"><span class="codenumber">2.2.5</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-polar-coordinates.html" class="internal"><span class="codenumber">2.3</span> <span class="title">Polar Coordinates and Graphing Polar Equations</span></a></div>
+<ul id="ptx-toc-group-section-polar-coordinates" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-polar-coordinates.html#sec-polar-definition" class="internal"><span class="codenumber">2.3.1</span> <span class="title">The Polar Coordinate System</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-polar-coordinates.html#sec-polar-cartesian-relation" class="internal"><span class="codenumber">2.3.2</span> <span class="title">Relation Between Polar and Cartesian Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-polar-coordinates.html#sec-polar-nonuniqueness" class="internal"><span class="codenumber">2.3.3</span> <span class="title">Non-Uniqueness of Polar Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-polar-coordinates.html#sec-polar-to-cartesian-example" class="internal"><span class="codenumber">2.3.4</span> <span class="title">Replacing Polar Equations by Cartesian Equations</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-polar-coordinates.html#sec-polar-symmetries" class="internal"><span class="codenumber">2.3.5</span> <span class="title">Symmetries</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-double-integrals-polar-form.html" class="internal"><span class="codenumber">2.4</span> <span class="title">Double Integrals in Polar Form</span></a></div>
+<ul id="ptx-toc-group-section-double-integrals-polar-form" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#sec-polar-double-integral" class="internal"><span class="codenumber">2.4.1</span> <span class="title">How Does a Double Integral Look in Polar Coordinates?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#sec-polar-annulus-example" class="internal"><span class="codenumber">2.4.2</span> <span class="title">Integrating Over a Half Annulus</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#sec-polar-rose-example" class="internal"><span class="codenumber">2.4.3</span> <span class="title">Area Enclosed by One Loop of a Rose</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#sec-polar-volume-example" class="internal"><span class="codenumber">2.4.4</span> <span class="title">A Volume Computed in Polar Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#sec-polar-gaussian-example" class="internal"><span class="codenumber">2.4.5</span> <span class="title">An Integral That Needs Polar Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-double-integrals-polar-form.html#subsec-polar-questions" class="internal"><span class="codenumber">2.4.6</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-triple-integrals-rectangular.html" class="internal"><span class="codenumber">2.5</span> <span class="title">Triple Integrals in Rectangular Coordinates</span></a></div>
+<ul id="ptx-toc-group-section-triple-integrals-rectangular" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-rectangular.html#sec-triple-integral-meaning" class="internal"><span class="codenumber">2.5.1</span> <span class="title">What Does a Triple Integral Mean?</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-rectangular.html#sec-triple-case1" class="internal"><span class="codenumber">2.5.2</span> <span class="title">Case I: <span class="process-math">\(E = \{(x,y,z) : a \le x \le b,\)</span> <span class="process-math">\(g_1(x) \le y \le g_2(x),\)</span> <span class="process-math">\(u_1(x,y) \le z \le u_2(x,y)\}\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-rectangular.html#sec-triple-case2" class="internal"><span class="codenumber">2.5.3</span> <span class="title">Case II: <span class="process-math">\(E = \{(x,y,z) : h_1(y) \le x \le h_2(y),\)</span> <span class="process-math">\(c \le y \le d,\)</span> <span class="process-math">\(u_1(x,y) \le z \le u_2(x,y)\}\)</span></span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-rectangular.html#sec-triple-mass" class="internal"><span class="codenumber">2.5.4</span> <span class="title">Mass With Variable Density</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-rectangular.html#subsec-triple-questions" class="internal"><span class="codenumber">2.5.5</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-triple-integrals-cylindrical.html" class="internal"><span class="codenumber">2.6</span> <span class="title">Triple Integrals in Cylindrical Coordinates</span></a></div>
+<ul id="ptx-toc-group-section-triple-integrals-cylindrical" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-cylindrical.html#sec-cylindrical-coordinates" class="internal"><span class="codenumber">2.6.1</span> <span class="title">Cylindrical Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-cylindrical.html#sec-cylindrical-mass-example" class="internal"><span class="codenumber">2.6.2</span> <span class="title">The Mass of a Solid With Axial Symmetry</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-cylindrical.html#subsec-cylindrical-questions" class="internal"><span class="codenumber">2.6.3</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-triple-integrals-spherical.html" class="internal"><span class="codenumber">2.7</span> <span class="title">Triple Integrals in Spherical Coordinates</span></a></div>
+<ul id="ptx-toc-group-section-triple-integrals-spherical" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-spherical.html#sec-spherical-coordinates" class="internal"><span class="codenumber">2.7.1</span> <span class="title">Spherical Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-spherical.html#sec-spherical-integration" class="internal"><span class="codenumber">2.7.2</span> <span class="title">Integration in Spherical Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-spherical.html#sec-spherical-icecream" class="internal"><span class="codenumber">2.7.3</span> <span class="title">The Ice Cream Cone</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-spherical.html#sec-spherical-shifted-example" class="internal"><span class="codenumber">2.7.4</span> <span class="title">Converting a Triple Integral to Spherical Coordinates</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-triple-integrals-spherical.html#sec-spherical-rewrite" class="internal"><span class="codenumber">2.7.5</span> <span class="title">Re-Writing an Integral in Spherical and Cylindrical Coordinates</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-mass-center-of-mass.html" class="internal"><span class="codenumber">2.8</span> <span class="title">Applications: Mass and Center of Mass</span></a></div>
+<ul id="ptx-toc-group-section-mass-center-of-mass" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-mass-center-of-mass.html#sec-com-two-masses" class="internal"><span class="codenumber">2.8.1</span> <span class="title">The Center of Mass of Two Point Masses</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-mass-center-of-mass.html#sec-com-n-masses" class="internal"><span class="codenumber">2.8.2</span> <span class="title">The Center of Mass of <span class="process-math">\(n\)</span> Point Masses and the First Moments</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-mass-center-of-mass.html#sec-mass-2d-object" class="internal"><span class="codenumber">2.8.3</span> <span class="title">Finding the Center of Mass of a 2D Object</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-mass-center-of-mass.html#sec-mass-3d-object" class="internal"><span class="codenumber">2.8.4</span> <span class="title">Finding the Center of Mass of a 3D Object*</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-mass-center-of-mass.html#subsec-mass-questions" class="internal"><span class="codenumber">2.8.5</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-jacobian-substitution.html" class="internal"><span class="codenumber">2.9</span> <span class="title">Substitution in Multiple Integrals and the Jacobian Determinant</span></a></div>
+<ul id="ptx-toc-group-section-jacobian-substitution" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-jacobian-substitution.html#sec-jacobian-determinant" class="internal"><span class="codenumber">2.9.1</span> <span class="title">The Jacobian Determinant</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-jacobian-substitution.html#sec-substitution-examples" class="internal"><span class="codenumber">2.9.2</span> <span class="title">Choosing a Transformation</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-jacobian-substitution.html#sec-substitution-3d" class="internal"><span class="codenumber">2.9.3</span> <span class="title">Substitution in Triple Integrals</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-jacobian-substitution.html#sec-jacobian-activity" class="internal"><span class="codenumber">2.9.4</span> <span class="title">Activity: Watching a Substitution Transform a Region</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-surface-integrals.html" class="internal"><span class="codenumber">2.10</span> <span class="title">Surface Integrals: Flux Through a Surface</span></a></div>
+<ul id="ptx-toc-group-section-surface-integrals" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-flux-flat" class="internal"><span class="codenumber">2.10.1</span> <span class="title">Flux Through a Flat Surface</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-parametric-surfaces" class="internal"><span class="codenumber">2.10.2</span> <span class="title">Parametric Surfaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-surface-normal" class="internal"><span class="codenumber">2.10.3</span> <span class="title">The Normal Vector to a Surface</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-oriented-surfaces" class="internal"><span class="codenumber">2.10.4</span> <span class="title">Oriented Surfaces</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-surface-integral-def" class="internal"><span class="codenumber">2.10.5</span> <span class="title">The Surface Integral of a Vector Field</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-surface-integrals.html#sec-surface-integrals-concept-check" class="internal"><span class="codenumber">2.10.6</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-item toc-chapter">
+<div class="toc-title-box"><a href="ch-integral-theorems.html" class="internal"><span class="codenumber">3</span> <span class="title">The Big Theorems</span></a></div>
+<ul id="ptx-toc-group-ch-integral-theorems" class="structural toc-item-list">
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-greens-theorem.html" class="internal"><span class="codenumber">3.1</span> <span class="title">Green’s Theorem in the Plane</span></a></div>
+<ul id="ptx-toc-group-section-greens-theorem" class="structural toc-item-list">
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="section-greens-theorem.html#sec-green-flux" class="internal"><span class="codenumber">3.1.1</span> <span class="title">Flux and Divergence</span></a></div>
+<ul id="ptx-toc-group-sec-green-flux" class="structural toc-item-list">
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-green-outward-normal" class="internal"><span class="codenumber">3.1.1.1</span> <span class="title">The Flux Across a Plane Curve</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-divergence" class="internal"><span class="codenumber">3.1.1.2</span> <span class="title">Divergence</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-greens-theorem-forms" class="internal"><span class="codenumber">3.1.1.3</span> <span class="title">Green’s Theorem: The Flux-Divergence (Normal) Form</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-subsection">
+<div class="toc-title-box"><a href="section-greens-theorem.html#sec-green-circulation" class="internal"><span class="codenumber">3.1.2</span> <span class="title">Circulation and Curl</span></a></div>
+<ul id="ptx-toc-group-sec-green-circulation" class="structural toc-item-list">
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-green-circulation-integral" class="internal"><span class="codenumber">3.1.2.1</span> <span class="title">The Circulation Around a Plane Curve</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-curl" class="internal"><span class="codenumber">3.1.2.2</span> <span class="title">Curl</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-green-tangential-form" class="internal"><span class="codenumber">3.1.2.3</span> <span class="title">Green’s Theorem: The Circulation-Curl (Tangential) Form</span></a></div></li>
+<li class="toc-item toc-subsubsection"><div class="toc-title-box"><a href="section-greens-theorem.html#sec-component-test-alternative" class="internal"><span class="codenumber">3.1.2.4</span> <span class="title">An Alternative Form of the Component Test for Conservative Fields</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-greens-theorem.html#subsec-green-questions" class="internal"><span class="codenumber">3.1.3</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-stokes-theorem.html" class="internal"><span class="codenumber">3.2</span> <span class="title">Stokes’ Theorem</span></a></div>
+<ul id="ptx-toc-group-section-stokes-theorem" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-stokes-theorem.html#sec-curl-3d" class="internal"><span class="codenumber">3.2.1</span> <span class="title">Curl in Three Dimensions</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-stokes-theorem.html#sec-stokes-theorem" class="internal"><span class="codenumber">3.2.2</span> <span class="title">Stokes’ Theorem</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-stokes-theorem.html#sec-stokes-surface-independence" class="internal"><span class="codenumber">3.2.3</span> <span class="title">Only the Boundary Matters</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-stokes-theorem.html#sec-stokes-conceptual" class="internal"><span class="codenumber">3.2.4</span> <span class="title">A Conceptual Stokes’ Theorem Problem</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-stokes-theorem.html#sec-stokes-concept-check" class="internal"><span class="codenumber">3.2.5</span> <span class="title">Concept Check</span></a></div></li>
+</ul>
+</li>
+<li class="toc-item toc-section">
+<div class="toc-title-box"><a href="section-divergence-theorem.html" class="internal"><span class="codenumber">3.3</span> <span class="title">The Divergence Theorem</span></a></div>
+<ul id="ptx-toc-group-section-divergence-theorem" class="structural toc-item-list">
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-divergence-theorem.html#sec-divergence-3d" class="internal"><span class="codenumber">3.3.1</span> <span class="title">Divergence in 3D</span></a></div></li>
+<li class="toc-item toc-subsection"><div class="toc-title-box"><a href="section-divergence-theorem.html#sec-gauss-theorem" class="internal"><span class="codenumber">3.3.2</span> <span class="title">Gauss’s Divergence Theorem</span></a></div></li>
+</ul>
+</li>
+</ul>
+</li>
+</ul></nav></div>
+<main class="ptx-main"><div id="ptx-content" class="ptx-content">
+<section class="section" id="sec-vector-fields">
+<h1 class="heading hide-type">
+<span class="type">Section</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Vector Fields and Line Integrals</span>
+</h1>
+<section class="introduction" id="sec-vector-fields-2">
+<div class="para" id="sec-vector-fields-2-1">In this section we meet two ideas. A <em class="emphasis">vector field</em> attaches a vector—a magnitude and a direction—to every point of the plane or of space; think of the velocity of the air at each point of a room, or the gravitational pull at each point around a planet. The <em class="emphasis">line integral of a vector field</em> then answers a natural question: as an object moves along a curve through the field, how much does the field push it along its way? The physical name for this accumulated push is <em class="emphasis">work</em>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#sec-vector-fields-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div></section>
+<section class="subsection" id="subsec-vector-fields">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.1</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Vector Fields</span>
+</h2>
+<div class="para logical" id="subsec-vector-fields-2">
+<div class="para">What is a vector field? We will study the definition through an example. Assume that we have a function <span class="process-math">\(\mathbf{F}(x,y)\)</span> on <span class="process-math">\(\R^2\text{:}\)</span> the function <span class="process-math">\(\mathbf{F}\)</span> takes two real numbers <span class="process-math">\((x,y)\)</span> as its input and outputs a vector in <span class="process-math">\(\R^2\text{.}\)</span> As an example, consider the following vector field:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-radial-field.html" id="subsec-vector-fields-2-6">
+\begin{gather}
+\mathbf{F}(x,y)=\left\langle x,\ y\right\rangle.\tag{1.4.1}
+\end{gather}
+</div>
+<div class="para">To visualize this vector field, imagine that at each point <span class="process-math">\((x,y)\)</span> there is a vector <span class="process-math">\(\left\langle x,\ y\right\rangle\)</span> attached. Physically, this vector could correspond to the velocity of an atom located at the point <span class="process-math">\((x,y)\text{.}\)</span> See <a href="sec-vector-fields.html#fig-radial-field" class="internal" title="Figure 1.4.1">Figure 1.4.1</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-vector-fields-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-radial-field"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/radial-field-diagcess.svg" data-cml="generated/prefigure/radial-field-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-radial-field-description">
+<div class="para" id="image-radial-field-2-1">The plane with x and y from minus 5 to 5. At each point of a regular grid a blue arrow points radially outward, directly away from the origin. Arrows near the origin are short; arrows near the edge of the picture are long. A red dot marks the origin, where the field is the zero vector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-radial-field-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.1<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The vector field <span class="process-math">\(\mathbf{F}(x,y)=\left\langle x,\ y\right\rangle\text{.}\)</span> Every arrow points directly away from the origin, and the arrows get longer as the distance from the origin grows. The arrows are drawn at 0.22 times their true length, so that they fit in the picture.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.1"><a tabindex="-1" href="#fig-radial-field" title="Copy heading and permalink for Figure 1.4.1" aria-label="Copy heading and permalink for Figure 1.4.1">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="subsec-vector-fields-4">
+<div class="para">Note that the length of the vector in <a href="sec-vector-fields.html#subsec-vector-fields-2-6" class="xref" data-knowl="./knowl/xref/eq-radial-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.1">(1.4.1)</a> is <span class="process-math">\(\sqrt{x^2+y^2}\text{,}\)</span> the distance from the origin. This is why the blue arrows in <a href="sec-vector-fields.html#fig-radial-field" class="internal" title="Figure 1.4.1">Figure 1.4.1</a> grow in length as we move away from the origin along a straight line. Can we modify the vector field so that the length of the vectors is one at every point? The answer is yes: dividing the vector by its own length produces a unit vector, and hence the vector field</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-radial-field.html ./knowl/xref/fig-radial-field.html ./knowl/xref/eq-unit-radial-field.html ./knowl/xref/fig-unit-radial-field.html" id="subsec-vector-fields-4-4">
+\begin{gather}
+\mathbf{F}(x,y)
+=\frac{\left\langle x,\ y\right\rangle}{\sqrt{x^2+y^2}},\tag{1.4.2}
+\end{gather}
+</div>
+<div class="para">of <a href="sec-vector-fields.html#subsec-vector-fields-4-4" class="xref" data-knowl="./knowl/xref/eq-unit-radial-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.2">(1.4.2)</a>, when visualized, looks like <a href="sec-vector-fields.html#fig-unit-radial-field" class="internal" title="Figure 1.4.2">Figure 1.4.2</a>: the directions are unchanged, but now all arrows have the same length.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-vector-fields-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-unit-radial-field"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/unit-radial-field-diagcess.svg" data-cml="generated/prefigure/unit-radial-field-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-unit-radial-field-description">
+<div class="para" id="image-unit-radial-field-2-1">The plane with x and y from minus 5 to 5. At each point of a regular grid a blue arrow points radially outward, directly away from the origin, and every arrow has exactly the same length. A red dot marks the origin, where the field is undefined.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-unit-radial-field-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.2<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The normalized field <span class="process-math">\(\mathbf{F}(x,y)=\dfrac{\left\langle x,\ y\right\rangle}{\sqrt{x^2+y^2}}\text{:}\)</span> same directions as <a href="sec-vector-fields.html#fig-radial-field" class="internal" title="Figure 1.4.1">Figure 1.4.1</a>, but every arrow has length one. The arrows are drawn with length 0.55 rather than 1, so that neighboring arrows do not overlap.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.2"><a tabindex="-1" href="#fig-unit-radial-field" title="Copy heading and permalink for Figure 1.4.2" aria-label="Copy heading and permalink for Figure 1.4.2">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="subsec-vector-fields-6">
+<div class="para">Our next example is a vector field which is a function on <span class="process-math">\(\R^3\text{.}\)</span> Consider the following vector field:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-gravity-field.html ./knowl/xref/ex-helix-gravity.html" id="subsec-vector-fields-6-2">
+\begin{align}
+\mathbf{F}(x,y,z) \amp
+= \frac{\left\langle -x,\ -y,\ -z\right\rangle}
+{\left(x^2+y^2+z^2\right)^{3/2}}\notag\\
+\amp = -\frac{\mathbf{r}}{\left\lVert\mathbf{r}\right\rVert^3},
+\qquad
+\mathbf{r}=\left\langle x,\ y,\ z\right\rangle.\tag{1.4.3}
+\end{align}
+</div>
+<div class="para">This field has the same dependence on <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\)</span> and <span class="process-math">\(z\)</span> as the gravitational force exerted by a massive body located at the origin.<details class="ptx-footnote" aria-live="polite" id="subsec-vector-fields-6-6"><summary class="ptx-footnote__number" title="Footnote 1.4.1"><sup> 1 </sup></summary>
+<div class="ptx-footnote__contents" id="subsec-vector-fields-6-6">The gravitational force exerted by a mass <span class="process-math">\(m_1\)</span> at the origin on a mass <span class="process-math">\(m_2\)</span> at the point <span class="process-math">\(\mathbf{r}\)</span> is the <dfn class="terminology">gravitational force field</dfn> <span class="process-math">\(\mathbf{F}_{\text{grav}}
+= -\dfrac{Gm_1m_2}{\left\lVert\mathbf{r}\right\rVert^3}\,
+\mathbf{r}\text{,}\)</span> where <span class="process-math">\(G\)</span> is the gravitational constant and the minus sign makes the force point back toward the origin. The field <span class="process-math">\(\mathbf{F}=-\mathbf{r}/\left\lVert\mathbf{r}\right\rVert^3\)</span> studied here is that force with the constant <span class="process-math">\(Gm_1m_2\)</span> stripped off, so the two differ only by a positive factor and point the same way at every point.
+</div></details> Every arrow points <em class="emphasis">toward</em> the origin, and since <span class="process-math">\(\left\lVert\mathbf{F}\right\rVert
+=\left\lVert\mathbf{r}\right\rVert/\left\lVert\mathbf{r}\right\rVert^3
+=1/\left\lVert\mathbf{r}\right\rVert^2\text{,}\)</span> the pull weakens with the square of the distance—the inverse-square law. See <a href="sec-vector-fields.html#fig-gravity-field" class="xref" data-knowl="./knowl/xref/fig-gravity-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.3">Figure 1.4.3</a>. We will meet this field again in <a href="sec-vector-fields.html#ex-helix-gravity" class="xref" data-knowl="./knowl/xref/ex-helix-gravity.html" data-reveal-label="Reveal" data-close-label="Close" title="Example 1.4.10: Work done by an inverse-square field along a helix">Example 1.4.10</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-vector-fields-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-gravity-field"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;">
+<img src="generated/latex-image/image-gravity-field.svg" role="img" class="contained" alt="A three-dimensional grid of arrows all pointing toward the origin, longer near the origin."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-gravity-field-description">
+<div class="para" id="image-gravity-field-2-1">A three-dimensional box with x, y, and z from minus 0.7 to 0.7. At each point of a coarse three-dimensional grid a blue arrow points directly toward the center of the box, where a red dot marks the origin. Arrows close to the origin are long; arrows at the corners of the box are short.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-gravity-field-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.3<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The field <span class="process-math">\(\mathbf{F}=-\mathbf{r}/\left\lVert\mathbf{r}\right\rVert^3\text{,}\)</span> which depends on <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\)</span> and <span class="process-math">\(z\)</span> exactly as the gravitational force does. All arrows point toward the origin and shrink with the square of the distance.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.3"><a tabindex="-1" href="#fig-gravity-field" title="Copy heading and permalink for Figure 1.4.3" aria-label="Copy heading and permalink for Figure 1.4.3">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Subsection 1.4.1: Vector Fields"><a tabindex="-1" href="#subsec-vector-fields" title="Copy heading and permalink for Subsection 1.4.1: Vector Fields" aria-label="Copy heading and permalink for Subsection 1.4.1: Vector Fields">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-work-reminder">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.2</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Work (Reminder)</span>
+</h2>
+<div class="para" id="subsec-work-reminder-2">Our goal is to study the line integral of a vector field over a curve <span class="process-math">\(C\text{,}\)</span> and we will do so using an example from physics: calculating the amount of work done by a force <span class="process-math">\(\mathbf{F}\text{,}\)</span> which in general can be a function of <span class="process-math">\(x\text{,}\)</span> <span class="process-math">\(y\text{,}\)</span> and <span class="process-math">\(z\text{.}\)</span> Before we present the example, let us remind ourselves of the definition of work. Consider a box being pulled by a constant force <span class="process-math">\(\mathbf{F}\text{,}\)</span> as shown in <a href="sec-vector-fields.html#fig-work-reminder" class="internal" title="Figure 1.4.4">Figure 1.4.4</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-reminder-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-work-reminder"><div class="image-box" style="width: 80%; margin-left: 10%; margin-right: 10%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/work-reminder-diagcess.svg" data-cml="generated/prefigure/work-reminder-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-work-reminder-description">
+<div class="para" id="image-work-reminder-2-1">A horizontal line represents the ground, with a small box sitting on it at the left. A red arrow labelled F points up and to the right from the top of the box, making an angle alpha with the horizontal; a small arc marks the angle. A shorter blue horizontal arrow labelled the magnitude of F times cosine alpha, times i, shows the horizontal component of the force. A faint second box to the right marks the final position. The centre of each box is marked with a dot, and a dashed vertical line drops from each centre to a dashed double-headed arrow drawn below the ground line and labelled delta x, so the displacement is measured from one centre of mass to the other.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-work-reminder-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.4<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A box pulled by a constant force <span class="process-math">\(\mathbf{F}\)</span> applied at an angle <span class="process-math">\(\alpha\text{.}\)</span> The displacement <span class="process-math">\(\delta x\)</span> is measured below the ground line, from the centre of mass of the box in its initial position to its centre of mass in the final position (the faint box). Only the component <span class="process-math">\(\left\lVert\mathbf{F}\right\rVert\cos(\alpha)\,\mathbf{i}\)</span> along the motion does work.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.4"><a tabindex="-1" href="#fig-work-reminder" title="Copy heading and permalink for Figure 1.4.4" aria-label="Copy heading and permalink for Figure 1.4.4">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="subsec-work-reminder-4">
+<div class="para">The amount of work done by the force is equal to the magnitude of the force in the direction of motion, <span class="process-math">\(\left\lVert\mathbf{F}\right\rVert\cos(\alpha)\text{,}\)</span> multiplied by the amount of displacement <span class="process-math">\(\delta x\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="subsec-work-reminder-4-3">
+\begin{gather}
+\text{Work}
+=\left\lVert\mathbf{F}\right\rVert\cos(\alpha)\times\delta x
+=\mathbf{F}\cdot\left(\delta x\,\mathbf{i}\right).\tag{1.4.4}
+\end{gather}
+</div>
+<div class="para">The last equality holds because the motion is in the <span class="process-math">\(+x\)</span>-direction, which lets us rewrite <span class="process-math">\(\left\lVert\mathbf{F}\right\rVert\cos(\alpha)\times\delta x\)</span> as the dot product <span class="process-math">\(\mathbf{F}\cdot(\delta x\,\mathbf{i})\text{.}\)</span> This dot-product form is the one that generalizes: <em class="emphasis">work is the dot product of the force with the displacement</em>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-reminder-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 1.4.2: Work (Reminder)"><a tabindex="-1" href="#subsec-work-reminder" title="Copy heading and permalink for Subsection 1.4.2: Work (Reminder)" aria-label="Copy heading and permalink for Subsection 1.4.2: Work (Reminder)">🔗</a></div>
+</section>
+<section class="subsection" id="subsec-work-force-field">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.3</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Work of a Force Field</span>
+</h2>
+<div class="para" id="subsec-work-force-field-2">Let us now consider the situation where a force <span class="process-math">\(\mathbf{F}(x,y)\)</span> is acting on an object and causing it to move along a curved trajectory from an initial point to a final point. Neither the force nor the direction of motion is constant anymore, so we cannot apply <a href="sec-vector-fields.html#subsec-work-reminder-4-3" class="xref" data-knowl="./knowl/xref/eq-work-constant.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.4">(1.4.4)</a> directly. Instead, we reuse the strategy of <a href="sec-line-integrals.html" class="internal" title="Section 1.3: Line Integrals">Section 1.3</a>: calculate the work on small subarcs of the trajectory, where force and direction are nearly constant, and then sum up. <a href="sec-vector-fields.html#fig-work-subarc" class="internal" title="Figure 1.4.5">Figure 1.4.5</a> shows one such subarc.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-work-subarc"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/work-subarc-diagcess.svg" data-cml="generated/prefigure/work-subarc-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-work-subarc-description">
+<div class="para" id="image-work-subarc-2-1">A black curve rises from a red point near the origin, bending upward to a red endpoint at the upper right. A short piece of the curve, labelled Delta s sub k, is drawn thicker in blue. At a black point on this piece, a red arrow labelled F of (x sub k, y sub k) points steeply up and to the right, and a shorter green arrow labelled T sub k points along the curve in the direction of motion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-work-subarc-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.5<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>On the <span class="process-math">\(k\)</span>th subarc, of length <span class="process-math">\(\Delta s_k\text{,}\)</span> the direction of motion is the unit tangent vector <span class="process-math">\(\mathbf{T}_k\)</span> (green) and the force is approximately <span class="process-math">\(\mathbf{F}(x_k,y_k)\)</span> (red). Only the tangential component of the force does work.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.5"><a tabindex="-1" href="#fig-work-subarc" title="Copy heading and permalink for Figure 1.4.5" aria-label="Copy heading and permalink for Figure 1.4.5">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="subsec-work-force-field-4">
+<div class="para">On the <span class="process-math">\(k\)</span>th subarc the displacement has length <span class="process-math">\(\Delta s_k\)</span> and direction <span class="process-math">\(\mathbf{T}_k\text{,}\)</span> the unit tangent vector, so by the dot-product formula for work, the work done along the <span class="process-math">\(k\)</span>th subarc is <span class="process-math">\(\mathbf{F}(x_k,y_k)\cdot\mathbf{T}_k\,\Delta s_k\text{.}\)</span> Therefore the work done over the whole curve can be approximated as</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-sum.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-unit-tangent.html" id="subsec-work-force-field-4-6">
+\begin{gather}
+W\approx\sum_{k=1}^{n}
+\mathbf{F}(x_k,y_k)\cdot\mathbf{T}_k\,\Delta s_k.\tag{1.4.5}
+\end{gather}
+</div>
+<div class="para">Finally, to find the exact amount of work we take the limit of <a href="sec-vector-fields.html#subsec-work-force-field-4-6" class="xref" data-knowl="./knowl/xref/eq-work-sum.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.5">(1.4.5)</a> as the number of subarcs approaches infinity:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-sum.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-unit-tangent.html" id="subsec-work-force-field-4-8">
+\begin{align}
+W \amp =\lim_{n\to\infty}\sum_{k=1}^{n}
+\mathbf{F}(x_k,y_k)\cdot\mathbf{T}_k\,\Delta s_k\notag\\
+\amp =\int_C \mathbf{F}\cdot\mathbf{T}\,ds,\tag{1.4.6}
+\end{align}
+</div>
+<div class="para">where <span class="process-math">\(\mathbf{T}\)</span> is the unit tangent vector of the curve. Since</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-sum.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-unit-tangent.html" id="subsec-work-force-field-4-10">
+\begin{gather}
+\mathbf{T}=\frac{\mathbf{v}}{\left\lVert\mathbf{v}\right\rVert}
+=\frac{\frac{d\mathbf{r}}{dt}}{\frac{ds}{dt}}
+=\frac{d\mathbf{r}}{ds},\tag{1.4.7}
+\end{gather}
+</div>
+<div class="para">the combination <span class="process-math">\(\mathbf{T}\,ds\)</span> in <a href="sec-vector-fields.html#subsec-work-force-field-4-8" class="xref" data-knowl="./knowl/xref/eq-work-Tds.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.6">(1.4.6)</a> is simply <span class="process-math">\(d\mathbf{r}\)</span> by <a href="sec-vector-fields.html#subsec-work-force-field-4-10" class="xref" data-knowl="./knowl/xref/eq-unit-tangent.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.7">(1.4.7)</a>, and we arrive at the compact form</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-sum.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-unit-tangent.html" id="subsec-work-force-field-4-15">
+\begin{gather}
+W=\int_C \mathbf{F}\cdot\mathbf{T}\,ds
+=\int_C \mathbf{F}\cdot d\mathbf{r}.\tag{1.4.8}
+\end{gather}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="subsec-work-force-field-5">
+<div class="para">In practice, once the curve is parametrized by <span class="process-math">\(\mathbf{r}(t)\)</span> for <span class="process-math">\(a\le t\le b\text{,}\)</span> <a href="sec-vector-fields.html#subsec-work-force-field-4-15" class="xref" data-knowl="./knowl/xref/eq-work-dr.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.8">(1.4.8)</a> becomes</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-dr.html" id="subsec-work-force-field-5-4">
+\begin{align}
+\int_C \mathbf{F}\cdot d\mathbf{r} \amp
+=\int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)\cdot
+\frac{d\mathbf{r}}{dt}\,dt\notag\\
+\amp =\int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr)
+\cdot\mathbf{v}(t)\,dt :\tag{1.4.9}
+\end{align}
+</div>
+<div class="para">evaluate the field along the curve, dot it with the velocity, and integrate over time.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="subsec-work-force-field-6">The applet below carries every ingredient of <a href="sec-vector-fields.html#subsec-work-force-field-5-4" class="xref" data-knowl="./knowl/xref/eq-work-parametrized.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.9">(1.4.9)</a> at once: a curve <span class="process-math">\(C\)</span> parametrized by <span class="process-math">\(\mathbf{r}(t)\text{,}\)</span> the velocity <span class="process-math">\(\mathbf{v}(t)=d\mathbf{r}/dt\)</span> tangent to it, and a force field <span class="process-math">\(\mathbf{F}\)</span> evaluated at the moving point. Work out what the integrand <span class="process-math">\(\mathbf{F}\cdot\mathbf{v}\)</span> is doing before you compute anything.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-work-geogebra"><div class="interactive-iframe-container"><iframe allowfullscreen="" allow="fullscreen" id="fig-work-geogebra-2" style="width:600px; height:489px; display: block; " src="fig-work-geogebra-2-if.html"></iframe></div>
+<div class="interactive-iframe-container__opener"><a href="fig-work-geogebra-2.html" title="Open in new tab" aria-label="Open in new tab" target="_blank"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe89e;</span></a></div>
+<div class="instructions interactive__instructions">
+<details id="fig-work-geogebra-2-1" class="solution-like born-hidden-knowl"><summary class="knowl__link"><h4 class="heading"><span class="type">Instructions<span class="period heading-divison-mark heading-divison-mark__period">.</span></span></h4></summary>
+<div class="solution-like knowl__content">
+<div class="para" id="fig-work-geogebra-2-1-1">The slider <span class="process-math">\(n\)</span> cuts the curve into <span class="process-math">\(n\)</span> pieces and joins the division points by straight chords—the partition behind <a href="sec-vector-fields.html#subsec-work-force-field-4-6" class="xref" data-knowl="./knowl/xref/eq-work-sum.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.5">(1.4.5)</a>. Increase <span class="process-math">\(n\)</span> and watch the chain of chords settle onto <span class="process-math">\(C\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-work-geogebra-2-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="fig-work-geogebra-2-1-2">Drag the slider <span class="process-math">\(t\)</span> to move the point along the curve <span class="process-math">\(C\text{,}\)</span> and watch the two arrows attached to it: <span class="process-math">\(\mathbf{F}\text{,}\)</span> the force the field exerts there, and <span class="process-math">\(\mathbf{v}\text{,}\)</span> the velocity, which is tangent to <span class="process-math">\(C\)</span> and points in the direction of travel. Rotate the picture by dragging the background if you want to see the configuration from another angle.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-work-geogebra-2-1-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="fig-work-geogebra-2-1-3">At each position, ask yourself whether the angle between <span class="process-math">\(\mathbf{F}\)</span> and <span class="process-math">\(\mathbf{v}\)</span> is acute, obtuse, or right—that is, whether <span class="process-math">\(\mathbf{F}\cdot\mathbf{v}\)</span> is positive, negative, or zero—and whether the answer changes as the point climbs.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#fig-work-geogebra-2-1-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Instructions"><a tabindex="-1" href="#fig-work-geogebra-2-1" title="Copy heading and permalink for Instructions" aria-label="Copy heading and permalink for Instructions">🔗</a></div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.6<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A point climbs the curve <span class="process-math">\(C\)</span> while the force field <span class="process-math">\(\mathbf{F}\)</span> and the velocity <span class="process-math">\(\mathbf{v}\)</span> are drawn at its current position. The work is the accumulated <span class="process-math">\(\mathbf{F}\cdot\mathbf{v}\text{,}\)</span> so the angle between the two arrows is what decides its sign.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.6"><a tabindex="-1" href="#fig-work-geogebra" title="Copy heading and permalink for Figure 1.4.6" aria-label="Copy heading and permalink for Figure 1.4.6">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="subsec-work-force-field-8">Work was our motivation, but any vector field <span class="process-math">\(\mathbf{F}\)</span> can be integrated over a curve <span class="process-math">\(C\)</span> in this fashion; the number it produces is also called the <dfn class="terminology">circulation</dfn> of <span class="process-math">\(\mathbf{F}\)</span> along <span class="process-math">\(C\text{,}\)</span> a name that becomes the usual one when <span class="process-math">\(C\)</span> is a closed curve. <a href="sec-vector-fields.html#fig-work-video" class="xref" data-knowl="./knowl/xref/fig-work-video.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.7">Figure 1.4.7</a> shows the accumulation of <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\,ds\)</span> along a trajectory.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-work-video"><div class="video-box" style="width: 80%;padding-top: 45%; margin-left: 10%; margin-right: 10%;"><video id="video-work-line-integral" class="video" controls=""><source src="external/videos/work_line_integral_1080p.mp4" type="video/mp4"></source>Your browser does not support the &lt;video&gt; tag.</video></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.7<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>As the object moves through the field <span class="process-math">\(\mathbf{F}=\left\langle x,\ y\right\rangle\)</span> along the trajectory, the work <span class="process-math">\(W=\int_C\mathbf{F}\cdot d\mathbf{r}\)</span> accumulates moment by moment from the tangential component of the force.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.7"><a tabindex="-1" href="#fig-work-video" title="Copy heading and permalink for Figure 1.4.7" aria-label="Copy heading and permalink for Figure 1.4.7">🔗</a></div></figcaption>
+</figure>
+<div class="para logical" id="subsec-work-force-field-10">
+<div class="para">There is a third, frequently used way to write the same integral. Assume the vector field has components <span class="process-math">\(\mathbf{F}(x,y,z)=\left\langle M(x,y,z),\ N(x,y,z),\
+P(x,y,z)\right\rangle\text{.}\)</span> Since <span class="process-math">\(d\mathbf{r}=\left\langle dx,\ dy,\ dz\right\rangle\text{,}\)</span> expanding the dot product gives the <dfn class="terminology">differential form</dfn> of the line integral:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-Tds.html" id="subsec-work-force-field-10-4">
+\begin{gather}
+\int_C \mathbf{F}\cdot d\mathbf{r}
+=\int_C M\,dx+N\,dy+P\,dz.\tag{1.4.10}
+\end{gather}
+</div>
+<div class="para">All three notations—<a href="sec-vector-fields.html#subsec-work-force-field-4-8" class="xref" data-knowl="./knowl/xref/eq-work-Tds.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.6">(1.4.6)</a>, <span class="process-math">\(\int_C\mathbf{F}\cdot d\mathbf{r}\text{,}\)</span> and <span class="process-math">\(\int_C M\,dx+N\,dy+P\,dz\)</span>—mean exactly the same thing.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#subsec-work-force-field-10" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Subsection 1.4.3: Work of a Force Field"><a tabindex="-1" href="#subsec-work-force-field" title="Copy heading and permalink for Subsection 1.4.3: Work of a Force Field" aria-label="Copy heading and permalink for Subsection 1.4.3: Work of a Force Field">🔗</a></div>
+</section>
+<details id="ex-twisted-cubic-work" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.8</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Work along a twisted cubic.</span>
+</h2></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="ex-twisted-cubic-work-2-1">
+<div class="para">Calculate the work done by the force</div>
+<div class="displaymath process-math" id="ex-twisted-cubic-work-2-1-1">
+\begin{equation*}
+\mathbf{F}(x,y,z)=\left\langle y-x^2,\ z-y^2,\ x-z^2\right\rangle
+\end{equation*}
+</div>
+<div class="para">over the curve <span class="process-math">\(C\text{:}\)</span>
+</div>
+<div class="displaymath process-math" id="ex-twisted-cubic-work-2-1-3">
+\begin{equation*}
+\mathbf{r}(t)=\left\langle t,\ t^2,\ t^3\right\rangle
+\end{equation*}
+</div>
+<div class="para">from <span class="process-math">\((0,0,0)\)</span> to <span class="process-math">\((1,1,1)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-twisted-cubic-work-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-twisted-cubic-work-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-twisted-cubic-work-3-1">We use <a href="sec-vector-fields.html#subsec-work-force-field-5-4" class="xref" data-knowl="./knowl/xref/eq-work-parametrized.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.9">(1.4.9)</a>. The curve, shown in <a href="sec-vector-fields.html#fig-twisted-cubic" class="xref" data-knowl="./knowl/xref/fig-twisted-cubic.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.9">Figure 1.4.9</a>, runs from <span class="process-math">\(\mathbf{r}(0)=\left\langle 0,0,0\right\rangle\)</span> to <span class="process-math">\(\mathbf{r}(1)=\left\langle 1,1,1\right\rangle\text{,}\)</span> so the parameter interval is <span class="process-math">\(0\le t\le 1\text{.}\)</span> We begin by writing the force in terms of the parameter <span class="process-math">\(t\text{,}\)</span> substituting <span class="process-math">\(x=t\text{,}\)</span> <span class="process-math">\(y=t^2\text{,}\)</span> <span class="process-math">\(z=t^3\text{:}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-twisted-cubic-work-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-parametrized.html ./knowl/xref/fig-twisted-cubic.html" id="ex-twisted-cubic-work-3-2">
+\begin{align*}
+\mathbf{F} \amp = \left\langle y-x^2,\ z-y^2,\ x-z^2\right\rangle\\
+\amp = \left\langle t^2-t^2,\ t^3-t^4,\ t-t^6\right\rangle\\
+\amp = \left\langle 0,\ t^3-t^4,\ t-t^6\right\rangle,
+\end{align*}
+</div>
+<div class="para logical" id="ex-twisted-cubic-work-3-3">
+<div class="para">where the first component vanishes identically along this particular curve. The velocity vector is</div>
+<div class="displaymath process-math" id="ex-twisted-cubic-work-3-3-1">
+\begin{equation*}
+\mathbf{v}(t)=\frac{d\mathbf{r}}{dt}
+=\left\langle 1,\ 2t,\ 3t^2\right\rangle.
+\end{equation*}
+</div>
+<div class="para">Finally, the amount of work is</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-twisted-cubic-work-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-parametrized.html ./knowl/xref/fig-twisted-cubic.html" id="ex-twisted-cubic-work-3-4">
+\begin{align*}
+W \amp = \int_C\mathbf{F}\cdot d\mathbf{r}\\
+\amp =\int_0^1\left\langle 0,\ t^3-t^4,\ t-t^6\right\rangle
+\cdot\left\langle 1,\ 2t,\ 3t^2\right\rangle\,dt\\
+\amp = \int_0^1\left(2t^4-2t^5+3t^3-3t^8\right)dt\\
+\amp = \frac{2}{5}-\frac{1}{3}+\frac{3}{4}-\frac{1}{3}
+= \frac{29}{60}.
+\end{align*}
+</div>
+<figure class="figure figure-like" id="fig-twisted-cubic"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;">
+<img src="generated/latex-image/image-twisted-cubic.svg" role="img" class="contained" alt="A curve in space rising from the origin to the point (1,1,1), with its shadow on the floor."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-twisted-cubic-description">
+<div class="para" id="image-twisted-cubic-2-1">A three-dimensional box with x, y, and z from 0 to 1.1. A thick blue curve starts at a red point at the origin, labelled (0,0,0), hugs the floor at first, then sweeps upward ever more steeply to a red point labelled (1,1,1) at the far upper corner. A dashed gray parabola on the floor shows the curve’s shadow.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-twisted-cubic-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.9<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The twisted cubic <span class="process-math">\(\mathbf{r}(t)=\left\langle t,\ t^2,\ t^3\right\rangle\text{,}\)</span> <span class="process-math">\(0\le t\le 1\text{,}\)</span> from the origin to <span class="process-math">\((1,1,1)\text{.}\)</span> The dashed gray curve is its shadow on the plane <span class="process-math">\(z=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.9"><a tabindex="-1" href="#fig-twisted-cubic" title="Copy heading and permalink for Figure 1.4.9" aria-label="Copy heading and permalink for Figure 1.4.9">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.8.1"><a tabindex="-1" href="#ex-twisted-cubic-work-3" title="Copy heading and permalink for Solution 1.4.8.1" aria-label="Copy heading and permalink for Solution 1.4.8.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.4.8: Work along a twisted cubic"><a tabindex="-1" href="#ex-twisted-cubic-work" title="Copy heading and permalink for Example 1.4.8: Work along a twisted cubic" aria-label="Copy heading and permalink for Example 1.4.8: Work along a twisted cubic">🔗</a></div>
+</article></details>
+<details id="ex-helix-gravity" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.10</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Work done by an inverse-square field along a helix.</span>
+</h2></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="ex-helix-gravity-2-1">
+<div class="para">Calculate the line integral</div>
+<div class="displaymath process-math" id="ex-helix-gravity-2-1-1">
+\begin{align*}
+\int_C \amp \frac{-x}{\left(x^2+y^2+z^2\right)^{3/2}}\,dx\\
+\amp +\frac{-y}{\left(x^2+y^2+z^2\right)^{3/2}}\,dy\\
+\amp +\frac{-z}{\left(x^2+y^2+z^2\right)^{3/2}}\,dz
+\end{align*}
+</div>
+<div class="para">over the curve <span class="process-math">\(\mathbf{r}(t)=\langle\cos t,\ \sin t,\ t\rangle\)</span> from <span class="process-math">\((1,0,0)\)</span> to <span class="process-math">\((1,0,2\pi)\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-helix-gravity-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-helix-gravity-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="ex-helix-gravity-3-1">
+<div class="para">This integral is in the differential form <a href="sec-vector-fields.html#subsec-work-force-field-10-4" class="xref" data-knowl="./knowl/xref/eq-work-differential.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.10">(1.4.10)</a> with <span class="process-math">\(\mathbf{F}=\langle M,N,P\rangle\text{,}\)</span> and we recognize the field:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-differential.html ./knowl/xref/eq-gravity-field.html ./knowl/xref/fig-gravity-field.html ./knowl/xref/fig-helix-gravity.html" id="ex-helix-gravity-3-1-3">
+\begin{equation*}
+\mathbf{F}
+=\frac{\langle -x,\,-y,\,-z\rangle}{\left(x^2+y^2+z^2\right)^{3/2}}
+=-\frac{\mathbf{r}}{\left\lVert\mathbf{r}\right\rVert^3},
+\end{equation*}
+</div>
+<div class="para">the inverse-square field <a href="sec-vector-fields.html#subsec-vector-fields-6-2" class="xref" data-knowl="./knowl/xref/eq-gravity-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.3">(1.4.3)</a>, drawn in <a href="sec-vector-fields.html#fig-gravity-field" class="xref" data-knowl="./knowl/xref/fig-gravity-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.3">Figure 1.4.3</a>, which varies with position just as the gravitational force does. The curve is a helix that climbs one full turn, from <span class="process-math">\((1,0,0)\)</span> at <span class="process-math">\(t=0\)</span> to <span class="process-math">\((1,0,2\pi)\)</span> at <span class="process-math">\(t=2\pi\text{;}\)</span> see <a href="sec-vector-fields.html#fig-helix-gravity" class="xref" data-knowl="./knowl/xref/fig-helix-gravity.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.11">Figure 1.4.11</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-helix-gravity-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="ex-helix-gravity-3-2">
+<div class="para">We write the field along the curve in terms of <span class="process-math">\(t\text{.}\)</span> On the helix,</div>
+<div class="displaymath process-math" id="ex-helix-gravity-3-2-2">
+\begin{equation*}
+x^2+y^2+z^2=\cos^2 t+\sin^2 t+t^2=1+t^2,
+\end{equation*}
+</div>
+<div class="para">so</div>
+<div class="displaymath process-math" id="ex-helix-gravity-3-2-3">
+\begin{equation*}
+\mathbf{F}\bigl(\mathbf{r}(t)\bigr)
+=\frac{1}{\left(1+t^2\right)^{3/2}}
+\langle -\cos t,\ -\sin t,\ -t\rangle.
+\end{equation*}
+</div>
+<div class="para">The velocity vector is <span class="process-math">\(\mathbf{v}=\langle -\sin t,\ \cos t,\ 1\rangle\text{,}\)</span> and the dot product collapses nicely:</div>
+<div class="displaymath process-math" id="ex-helix-gravity-3-2-5">
+\begin{equation*}
+\mathbf{F}\cdot\mathbf{v}
+=\frac{\cos t\sin t-\sin t\cos t-t}{\left(1+t^2\right)^{3/2}}
+=\frac{-t}{\left(1+t^2\right)^{3/2}}.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-helix-gravity-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="ex-helix-gravity-3-3">Therefore, using the substitution <span class="process-math">\(u=1+t^2\text{,}\)</span> <span class="process-math">\(\tfrac{du}{2}=t\,dt\text{,}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-helix-gravity-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-differential.html ./knowl/xref/eq-gravity-field.html ./knowl/xref/fig-gravity-field.html ./knowl/xref/fig-helix-gravity.html ./knowl/xref/fig-helix-gravity-video.html" id="ex-helix-gravity-3-4">
+\begin{align}
+\int_C M\,dx+N\,dy+P\,dz \amp
+= \int_{t=0}^{t=2\pi}\frac{-t}{\left(1+t^2\right)^{3/2}}\,dt\notag\\
+\amp = -\frac{1}{2}\int_{u=1}^{u=1+4\pi^2} u^{-3/2}\,du\notag\\
+\amp = \left(-\frac{1}{2}\right)(-2)\,
+\frac{1}{\sqrt{u}}\Bigg|_{u=1}^{u=1+4\pi^2}\notag\\
+\amp = \frac{1}{\sqrt{1+4\pi^2}}-1\approx -0.84.\tag{1.4.11}
+\end{align}
+</div>
+<div class="para" id="ex-helix-gravity-3-5">The work is negative, and the picture explains why: the field always points toward the origin, while the helix climbs steadily away from it, so the tangential component of the force opposes the motion at every instant. The accumulation of this negative work is animated in <a href="sec-vector-fields.html#fig-helix-gravity-video" class="xref" data-knowl="./knowl/xref/fig-helix-gravity-video.html" data-reveal-label="Reveal" data-close-label="Close" title="Figure 1.4.12">Figure 1.4.12</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-helix-gravity-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-helix-gravity"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;">
+<img src="generated/latex-image/image-helix-gravity.svg" role="img" class="contained" alt="One full turn of a helix rising from (1,0,0) to (1,0,2 pi), with arrows along it pointing toward the origin."><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-helix-gravity-description">
+<div class="para" id="image-helix-gravity-2-1">A three-dimensional box with x and y from minus 1.4 to 1.4 and z from 0 to 7. A thick blue helix makes one full counterclockwise turn of radius one, starting at a red point labelled (1,0,0), t equals 0, on the floor and ending at a red point labelled (1,0,2 pi), t equals 2 pi, directly above it. A dashed gray unit circle on the floor is the helix’s shadow. Three orange arrows attached to points of the helix, labelled F, point inward and downward, toward the origin. At the same three points three green arrows, labelled v, point along the helix in the direction of travel, upward and around; each green arrow makes an obtuse angle with the orange one beside it.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-helix-gravity-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.11<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The helix <span class="process-math">\(\mathbf{r}(t)=\langle\cos t,\sin t,t\rangle\text{,}\)</span> <span class="process-math">\(0\le t\le 2\pi\text{,}\)</span> climbing through the field <span class="process-math">\(\mathbf{F}=-\mathbf{r}/\left\lVert\mathbf{r}\right\rVert^3\)</span> (orange arrows, direction only). At the same three points the velocity <span class="process-math">\(\mathbf{v}\)</span> is drawn in green: at every one of them the field leans away from the direction of travel, which is why the work comes out negative.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.11"><a tabindex="-1" href="#fig-helix-gravity" title="Copy heading and permalink for Figure 1.4.11" aria-label="Copy heading and permalink for Figure 1.4.11">🔗</a></div></figcaption>
+</figure>
+<figure class="figure figure-like" id="fig-helix-gravity-video"><div class="video-box" style="width: 85%;padding-top: 47.8125%; margin-left: 7.5%; margin-right: 7.5%;"><video id="video-helix-gravity" class="video" controls=""><source src="external/videos/helix_gravity_work_1080p.mp4" type="video/mp4"></source>Your browser does not support the &lt;video&gt; tag.</video></div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.12<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>A particle climbs the helix through the field while the work <span class="process-math">\(W(t)=\dfrac{1}{\sqrt{1+t^2}}-1\)</span> accumulates, reaching <span class="process-math">\(\dfrac{1}{\sqrt{1+4\pi^2}}-1\approx -0.84\)</span> at the top: the field opposes the motion the whole way.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.12"><a tabindex="-1" href="#fig-helix-gravity-video" title="Copy heading and permalink for Figure 1.4.12" aria-label="Copy heading and permalink for Figure 1.4.12">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.10.1"><a tabindex="-1" href="#ex-helix-gravity-3" title="Copy heading and permalink for Solution 1.4.10.1" aria-label="Copy heading and permalink for Solution 1.4.10.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.4.10: Work done by an inverse-square field along a helix"><a tabindex="-1" href="#ex-helix-gravity" title="Copy heading and permalink for Example 1.4.10: Work done by an inverse-square field along a helix" aria-label="Copy heading and permalink for Example 1.4.10: Work done by an inverse-square field along a helix">🔗</a></div>
+</article></details>
+<details id="ex-work-path-dependence" class="example example-like born-hidden-knowl"><summary class="knowl__link"><h2 class="heading">
+<span class="type">Example</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.13</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">The same endpoints, two paths, two answers.</span>
+</h2></summary>
+<article class="example example-like knowl__content">
+<div class="para logical" id="ex-work-path-dependence-2-1">
+<div class="para">Calculate the work done by the force</div>
+<div class="displaymath process-math" id="ex-work-path-dependence-2-1-1">
+\begin{equation*}
+\mathbf{F}(x,y)=\left\langle y,\ 2x\right\rangle
+\end{equation*}
+</div>
+<div class="para">in moving a particle from <span class="process-math">\(O(0,0)\)</span> to <span class="process-math">\(P(1,1)\)</span> along each of the following two paths:</div>
+<ul class="disc" id="ex-work-path-dependence-2-1-4">
+<li id="ex-work-path-dependence-2-1-4-1">
+<div class="para" id="ex-work-path-dependence-2-1-4-1-1">
+<span class="process-math">\(C_1\text{,}\)</span> the straight segment from <span class="process-math">\(O\)</span> to <span class="process-math">\(P\text{,}\)</span> parametrized by <span class="process-math">\(\mathbf{r}_1(t)=\left\langle t,\ t\right\rangle\text{,}\)</span> <span class="process-math">\(0\le t\le 1\text{;}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-2-1-4-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-work-path-dependence-2-1-4-1" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+<li id="ex-work-path-dependence-2-1-4-2">
+<div class="para" id="ex-work-path-dependence-2-1-4-2-1">
+<span class="process-math">\(C_2\text{,}\)</span> the arc of the parabola <span class="process-math">\(y=x^2\)</span> from <span class="process-math">\(O\)</span> to <span class="process-math">\(P\text{,}\)</span> parametrized by <span class="process-math">\(\mathbf{r}_2(t)=\left\langle t,\ t^2\right\rangle\text{,}\)</span> <span class="process-math">\(0\le t\le 1\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-2-1-4-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Item"><a tabindex="-1" href="#ex-work-path-dependence-2-1-4-2" title="Copy heading and permalink for Item" aria-label="Copy heading and permalink for Item">🔗</a></div>
+</li>
+</ul>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="ex-work-path-dependence-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="ex-work-path-dependence-3-1">Both curves start at <span class="process-math">\(O(0,0)\)</span> and end at <span class="process-math">\(P(1,1)\text{,}\)</span> as shown in <a href="sec-vector-fields.html#fig-path-dependence-paths" class="internal" title="Figure 1.4.14">Figure 1.4.14</a>, so any difference between the two answers can come only from the paths themselves. We use <a href="sec-vector-fields.html#subsec-work-force-field-5-4" class="xref" data-knowl="./knowl/xref/eq-work-parametrized.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.9">(1.4.9)</a> for each one.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-path-dependence-paths"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/path-dependence-paths-diagcess.svg" data-cml="generated/prefigure/path-dependence-paths-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-path-dependence-paths-description">
+<div class="para" id="image-path-dependence-paths-2-1">The first quadrant, with x and y running from zero to a little past one, carrying a grid of blue field arrows. Along the x axis they point straight up and along the y axis they point straight right, turning and lengthening in between. Two curves join the origin O to the point P at one comma one: a green straight segment labelled C 1 along the line y equals x, and a vermillion arc labelled C 2 following the parabola y equals x squared, which bows below the segment. Each curve carries an arrowhead pointing from O toward P.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-path-dependence-paths-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.14<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The two paths of <a href="sec-vector-fields.html#ex-work-path-dependence" class="internal" title="Example 1.4.13: The same endpoints, two paths, two answers">Example 1.4.13</a> drawn in the field <span class="process-math">\(\mathbf{F}=\left\langle y,\ 2x\right\rangle\text{:}\)</span> the segment <span class="process-math">\(C_1\)</span> along <span class="process-math">\(y=x\)</span> and the arc <span class="process-math">\(C_2\)</span> along <span class="process-math">\(y=x^2\text{,}\)</span> both running from <span class="process-math">\(O(0,0)\)</span> to <span class="process-math">\(P(1,1)\text{.}\)</span> The field pushes harder along one than the other, and the two answers <span class="process-math">\(W_1=\frac{3}{2}\)</span> and <span class="process-math">\(W_2=\frac{5}{3}\)</span> differ.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.14"><a tabindex="-1" href="#fig-path-dependence-paths" title="Copy heading and permalink for Figure 1.4.14" aria-label="Copy heading and permalink for Figure 1.4.14">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="ex-work-path-dependence-3-3">
+<em class="emphasis">Along <span class="process-math">\(C_1\text{.}\)</span></em> Here <span class="process-math">\(x=t\)</span> and <span class="process-math">\(y=t\text{,}\)</span> so <span class="process-math">\(\mathbf{F}=\left\langle y,\ 2x\right\rangle
+=\left\langle t,\ 2t\right\rangle\)</span> and <span class="process-math">\(\mathbf{r}_1'(t)=\left\langle 1,\ 1\right\rangle\text{.}\)</span> Therefore<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-3-3" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-path-dependence-paths.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/ex-work-path-dependence.html ./knowl/xref/section-conservative-fields.html" id="ex-work-path-dependence-3-4">
+\begin{align*}
+W_1 \amp = \int_{C_1}\mathbf{F}\cdot d\mathbf{r}
+= \int_0^1\left\langle t,\ 2t\right\rangle
+\cdot\left\langle 1,\ 1\right\rangle dt\\
+\amp = \int_0^1 3t\,dt = \frac{3}{2}.
+\end{align*}
+</div>
+<div class="para" id="ex-work-path-dependence-3-5">
+<em class="emphasis">Along <span class="process-math">\(C_2\text{.}\)</span></em> Here <span class="process-math">\(x=t\)</span> and <span class="process-math">\(y=t^2\text{,}\)</span> so <span class="process-math">\(\mathbf{F}=\left\langle y,\ 2x\right\rangle
+=\left\langle t^2,\ 2t\right\rangle\)</span> and <span class="process-math">\(\mathbf{r}_2'(t)=\left\langle 1,\ 2t\right\rangle\text{.}\)</span> Therefore<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-path-dependence-paths.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/ex-work-path-dependence.html ./knowl/xref/section-conservative-fields.html" id="ex-work-path-dependence-3-6">
+\begin{align*}
+W_2 \amp = \int_{C_2}\mathbf{F}\cdot d\mathbf{r}
+= \int_0^1\left\langle t^2,\ 2t\right\rangle
+\cdot\left\langle 1,\ 2t\right\rangle dt\\
+\amp = \int_0^1\left(t^2+4t^2\right)dt
+= \int_0^1 5t^2\,dt = \frac{5}{3}.
+\end{align*}
+</div>
+<div class="para" id="ex-work-path-dependence-3-7">Since <span class="process-math">\(W_1=\dfrac{3}{2}\)</span> and <span class="process-math">\(W_2=\dfrac{5}{3}\)</span> are not equal, the line integral of <span class="process-math">\(\mathbf{F}\)</span> from <span class="process-math">\(O\)</span> to <span class="process-math">\(P\)</span> depends on the path taken, and not on the endpoints alone. Knowing where a curve starts and ends is therefore <em class="emphasis">not</em> enough, in general, to determine the work. Deciding which fields are the exception—those for which the endpoints <em class="emphasis">are</em> enough—is the question taken up in <a href="section-conservative-fields.html" class="internal" title="Section 1.5: Path Independence, Conservative Fields, and Potential Functions">Section 1.5</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#ex-work-path-dependence-3-7" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.13.1"><a tabindex="-1" href="#ex-work-path-dependence-3" title="Copy heading and permalink for Solution 1.4.13.1" aria-label="Copy heading and permalink for Solution 1.4.13.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Example 1.4.13: The same endpoints, two paths, two answers"><a tabindex="-1" href="#ex-work-path-dependence" title="Copy heading and permalink for Example 1.4.13: The same endpoints, two paths, two answers" aria-label="Copy heading and permalink for Example 1.4.13: The same endpoints, two paths, two answers">🔗</a></div>
+</article></details>
+<section class="subsection" id="subsec-work-exploration">
+<h2 class="heading hide-type">
+<span class="type">Subsection</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.4</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Concept Check</span>
+</h2>
+<details id="q-work-sign-two-paths" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.15</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Positive, negative, or zero?</span>
+</h3></summary>
+<article class="exercise exercise-like knowl__content">
+<div class="para" id="q-work-sign-two-paths-2-1">In <a href="sec-vector-fields.html#fig-two-paths-curves" class="internal" title="Figure 1.4.16">Figure 1.4.16</a>, determine whether the work done by the force field along the two paths <span class="process-math">\(C_1\)</span> and <span class="process-math">\(C_2\)</span> is positive, negative, or zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-sign-two-paths-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="fig-two-paths-curves"><div class="image-box" style="width: 65%; margin-left: 17.5%; margin-right: 17.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/two-paths-curves-diagcess.svg" data-cml="generated/prefigure/two-paths-curves-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-two-paths-curves-description">
+<div class="para" id="image-two-paths-curves-2-1">The plane with x and y from minus 5 to 5, filled with blue arrows that point straight away from the origin and grow longer with the distance from it. A green ellipse crosses the x axis at plus and minus three and the y axis at plus and minus one; its arrowhead, just above the origin, points in the negative x direction, so the ellipse is traversed counterclockwise. A black circle of radius two is centred at the origin; its arrowhead, in the upper right, points down and to the right, so the circle is traversed clockwise. A red dot marks the origin, where the field is the zero vector.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-two-paths-curves-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.16<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>Two closed paths in the radial field <a href="sec-vector-fields.html#subsec-vector-fields-2-6" class="xref" data-knowl="./knowl/xref/eq-radial-field.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.1">(1.4.1)</a>: the ellipse <span class="process-math">\(C_1\)</span> and the circle <span class="process-math">\(C_2\text{.}\)</span> Notice the orientation of each curve.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.16"><a tabindex="-1" href="#fig-two-paths-curves" title="Copy heading and permalink for Figure 1.4.16" aria-label="Copy heading and permalink for Figure 1.4.16">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details id="q-work-sign-two-paths-3" class="answer solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Answer</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="answer solution-like knowl__content">
+<div class="para" id="q-work-sign-two-paths-3-1">Zero along both paths—but for two different reasons.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-sign-two-paths-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Answer 1.4.15.1"><a tabindex="-1" href="#q-work-sign-two-paths-3" title="Copy heading and permalink for Answer 1.4.15.1" aria-label="Copy heading and permalink for Answer 1.4.15.1">🔗</a></div>
+</div></details>
+<details id="q-work-sign-two-paths-4" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="q-work-sign-two-paths-4-1">The field is <span class="process-math">\(\mathbf{F}=\left\langle x,\ y\right\rangle\text{,}\)</span> which at every point aims straight away from the origin.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-sign-two-paths-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="q-work-sign-two-paths-4-2">
+<dfn class="terminology">The circle <span class="process-math">\(C_2\text{.}\)</span></dfn> A circle centred at the origin keeps a constant distance from it, so the direction of travel is everywhere perpendicular to the outward direction: <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}=0\)</span> at <em class="emphasis">every</em> point of the curve. The integrand of <a href="sec-vector-fields.html#subsec-work-force-field-4-8" class="xref" data-knowl="./knowl/xref/eq-work-Tds.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.6">(1.4.6)</a> vanishes identically, so the work is zero. Reversing the orientation changes nothing—zero either way.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-sign-two-paths-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-circle-perp"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/circle-perp-diagcess.svg" data-cml="generated/prefigure/circle-perp-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-circle-perp-description">
+<div class="para" id="image-circle-perp-2-1">A circle of radius two centred at the origin, drawn on a coordinate grid over a sparse field of blue arrows that point straight away from the origin. At each of four points of the circle two arrows are attached: a red one pointing radially outward, away from the origin, and a green one tangent to the circle in the counterclockwise direction of travel. A small square at each of those points marks the right angle between the red and the green arrow.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-circle-perp-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.17<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>On a circle centred at the origin the field <span class="process-math">\(\mathbf{F}\)</span> (red) points straight out and the direction of travel <span class="process-math">\(\mathbf{T}\)</span> (green) runs around, so the two are perpendicular at every point and <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}=0\)</span> throughout.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.17"><a tabindex="-1" href="#fig-circle-perp" title="Copy heading and permalink for Figure 1.4.17" aria-label="Copy heading and permalink for Figure 1.4.17">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="q-work-sign-two-paths-4-4">
+<dfn class="terminology">The ellipse <span class="process-math">\(C_1\text{.}\)</span></dfn> Here the integrand does <em class="emphasis">not</em> vanish: on the stretches where the curve moves away from the origin the field pushes it along and <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\gt 0\text{,}\)</span> while on the stretches where it moves back inward <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\lt 0\text{.}\)</span> Over one full circuit the curve returns to where it started, so the outward stretches and the inward stretches cancel exactly and the total is again zero. Reversing the orientation swaps which stretches are positive, and the total is still zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-sign-two-paths-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-ellipse-cancel"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/ellipse-cancel-diagcess.svg" data-cml="generated/prefigure/ellipse-cancel-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-ellipse-cancel-description">
+<div class="para" id="image-ellipse-cancel-2-1">An ellipse centred at the origin, three units wide and one unit tall, drawn over a sparse field of blue arrows pointing away from the origin. The ellipse is traversed counterclockwise. Its four quarters alternate in colour: the two along which the point moves away from the origin are green and marked with a plus, and the two along which it moves back toward the origin are orange and marked with a minus. At one green point and one orange point the outward field vector and the tangent vector are drawn; at the green point they make an acute angle, at the orange point an obtuse one. Four black dots mark the ends of the axes, where the distance from the origin stops changing.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-ellipse-cancel-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.18<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>On an ellipse the distance from the origin rises and falls. Along the green stretches the curve moves outward and <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\gt 0\text{;}\)</span> along the orange stretches it moves back inward and <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\lt 0\text{.}\)</span> At the four marked points the distance is momentarily stationary and the integrand is zero. Over a full circuit the two kinds of stretch cancel.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.18"><a tabindex="-1" href="#fig-ellipse-cancel" title="Copy heading and permalink for Figure 1.4.18" aria-label="Copy heading and permalink for Figure 1.4.18">🔗</a></div></figcaption>
+</figure><div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.15.1"><a tabindex="-1" href="#q-work-sign-two-paths-4" title="Copy heading and permalink for Solution 1.4.15.1" aria-label="Copy heading and permalink for Solution 1.4.15.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 1.4.15: Positive, negative, or zero?"><a tabindex="-1" href="#q-work-sign-two-paths" title="Copy heading and permalink for Checkpoint 1.4.15: Positive, negative, or zero?" aria-label="Copy heading and permalink for Checkpoint 1.4.15: Positive, negative, or zero?">🔗</a></div>
+</article></details>
+<details id="q-work-half-circle" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.19</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">A force at a fixed angle to the path.</span>
+</h3></summary>
+<article class="exercise exercise-like knowl__content">
+<div class="para" id="q-work-half-circle-2-1">An object moves along a circle of radius <span class="process-math">\(R\)</span> centred at <span class="process-math">\(O\)</span> and is acted upon by a force <span class="process-math">\(\mathbf{F}\)</span> of constant magnitude <span class="process-math">\(F=\left\lVert\mathbf{F}\right\rVert\text{.}\)</span> At every moment the force makes a <span class="process-math">\(30^\circ\)</span> angle with the unit tangent vector <span class="process-math">\(\mathbf{T}\text{,}\)</span> as shown in <a href="sec-vector-fields.html#fig-half-circle-force" class="internal" title="Figure 1.4.20">Figure 1.4.20</a>. Calculate the work done by <span class="process-math">\(\mathbf{F}\)</span> as the object moves along the half circle <span class="process-math">\(C\)</span> from <span class="process-math">\(A\)</span> to <span class="process-math">\(B\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div> 
+<figure class="figure figure-like" id="fig-half-circle-force"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/half-circle-force-diagcess.svg" data-cml="generated/prefigure/half-circle-force-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-half-circle-force-description">
+<div class="para" id="image-half-circle-force-2-1">A circle of radius R centred at a point O. Its lower half is dashed; its upper half, the path C, is drawn thick with an arrowhead to the right of the top, so it is traversed clockwise from the point A at the left end of the horizontal diameter to the point B at the right end. A line segment from O to the upper right part of the circle is labelled R. At a point on the upper left of the path two arrows start: a green arrow labelled T, tangent to the circle and pointing up and to the right, and a longer red arrow labelled F that leans thirty degrees further up, away from the centre. A small arc between them is labelled thirty degrees.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-half-circle-force-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.20<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The object travels over the top of the circle from <span class="process-math">\(A\)</span> to <span class="process-math">\(B\text{.}\)</span> At every point the force <span class="process-math">\(\mathbf{F}\)</span> (red) makes a <span class="process-math">\(30^\circ\)</span> angle with the unit tangent vector <span class="process-math">\(\mathbf{T}\)</span> (green), the direction of travel.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.20"><a tabindex="-1" href="#fig-half-circle-force" title="Copy heading and permalink for Figure 1.4.20" aria-label="Copy heading and permalink for Figure 1.4.20">🔗</a></div></figcaption>
+</figure><div class="solutions">
+<details id="q-work-half-circle-3" class="answer solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Answer</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="answer solution-like knowl__content">
+<div class="para" id="q-work-half-circle-3-1">
+<span class="process-math">\(W=\dfrac{\sqrt{3}}{2}\,\pi RF\approx 2.72\,RF\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Answer 1.4.19.1"><a tabindex="-1" href="#q-work-half-circle-3" title="Copy heading and permalink for Answer 1.4.19.1" aria-label="Copy heading and permalink for Answer 1.4.19.1">🔗</a></div>
+</div></details>
+<details id="q-work-half-circle-4" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="q-work-half-circle-4-1">
+<div class="para">We place the centre <span class="process-math">\(O\)</span> at the origin, so that <span class="process-math">\(A=(-R,0)\)</span> and <span class="process-math">\(B=(R,0)\text{.}\)</span> The object goes over the top from <span class="process-math">\(A\)</span> to <span class="process-math">\(B\text{,}\)</span> that is, clockwise, and a parametrization of <span class="process-math">\(C\)</span> is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-half-circle-force.html" id="q-work-half-circle-4-1-7">
+\begin{equation*}
+\mathbf{r}(t)=\left\langle -R\cos t,\ R\sin t\right\rangle,
+\qquad 0\le t\le\pi,
+\end{equation*}
+</div>
+<div class="para">since <span class="process-math">\(\mathbf{r}(0)=\left\langle -R,0\right\rangle\)</span> is <span class="process-math">\(A\text{,}\)</span> <span class="process-math">\(\mathbf{r}(\pi/2)=\left\langle 0,R\right\rangle\)</span> is the top of the circle, and <span class="process-math">\(\mathbf{r}(\pi)=\left\langle R,0\right\rangle\)</span> is <span class="process-math">\(B\text{.}\)</span> Its velocity, speed and unit tangent vector are</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-half-circle-force.html" id="q-work-half-circle-4-1-13">
+\begin{equation*}
+\mathbf{v}(t)=\left\langle R\sin t,\ R\cos t\right\rangle,
+\qquad
+\left\lVert\mathbf{v}(t)\right\rVert=R,
+\qquad
+\mathbf{T}=\frac{\mathbf{v}}{\left\lVert\mathbf{v}\right\rVert}
+=\left\langle\sin t,\ \cos t\right\rangle,
+\end{equation*}
+</div>
+<div class="para">so <span class="process-math">\(ds=\left\lVert\mathbf{v}(t)\right\rVert\,dt=R\,dt\text{.}\)</span> At <span class="process-math">\(A\)</span> the tangent is <span class="process-math">\(\mathbf{T}=\left\langle 0,1\right\rangle\text{,}\)</span> straight up, as in <a href="sec-vector-fields.html#fig-half-circle-force" class="internal" title="Figure 1.4.20">Figure 1.4.20</a>.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-4-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="q-work-half-circle-4-2">
+<div class="para">
+<dfn class="terminology">Using <span class="process-math">\(\mathbf{F}\cdot\mathbf{T}\,ds\text{.}\)</span></dfn> The form <a href="sec-vector-fields.html#subsec-work-force-field-4-8" class="xref" data-knowl="./knowl/xref/eq-work-Tds.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.6">(1.4.6)</a> is the natural one here, because we are told the angle between <span class="process-math">\(\mathbf{F}\)</span> and <span class="process-math">\(\mathbf{T}\)</span> rather than the force itself. By the dot-product formula,</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-Tds.html" id="q-work-half-circle-4-2-5">
+\begin{equation*}
+\mathbf{F}\cdot\mathbf{T}
+=\left\lVert\mathbf{F}\right\rVert
+\left\lVert\mathbf{T}\right\rVert\cos(30^\circ)
+=F\cos(30^\circ)=\frac{\sqrt{3}}{2}\,F
+\end{equation*}
+</div>
+<div class="para">at every point of <span class="process-math">\(C\text{.}\)</span> The integrand is constant, so it comes out of the integral, and what is left is the length of the half circle:</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-4-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-half-circle-force.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/fig-half-circle-components.html ./knowl/xref/q-work-sign-two-paths.html" id="q-work-half-circle-4-3">
+\begin{align*}
+W \amp =\int_C\mathbf{F}\cdot\mathbf{T}\,ds
+=\frac{\sqrt{3}}{2}\,F\int_C ds\\
+\amp =\frac{\sqrt{3}}{2}\,F\int_0^{\pi}R\,dt
+=\frac{\sqrt{3}}{2}\,\pi RF\approx 2.72\,RF.
+\end{align*}
+</div>
+<div class="para" id="q-work-half-circle-4-4">
+<dfn class="terminology">Check with the parametrized form.</dfn> To use <a href="sec-vector-fields.html#subsec-work-force-field-5-4" class="xref" data-knowl="./knowl/xref/eq-work-parametrized.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.9">(1.4.9)</a> we need <span class="process-math">\(\mathbf{F}\)</span> itself along <span class="process-math">\(C\text{.}\)</span> Let <span class="process-math">\(\mathbf{u}=\dfrac{\mathbf{r}}{\left\lVert\mathbf{r}\right\rVert}
+=\left\langle -\cos t,\ \sin t\right\rangle\)</span> be the outward unit vector along the radius; it is perpendicular to <span class="process-math">\(\mathbf{T}\text{,}\)</span> since <span class="process-math">\(\mathbf{T}\cdot\mathbf{u}=-\sin t\cos t+\cos t\sin t=0\text{.}\)</span> The force leans <span class="process-math">\(30^\circ\)</span> away from <span class="process-math">\(\mathbf{T}\)</span> toward the outside of the circle (<a href="sec-vector-fields.html#fig-half-circle-components" class="internal" title="Figure 1.4.21">Figure 1.4.21</a>), so<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-4-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-half-circle-force.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/fig-half-circle-components.html ./knowl/xref/q-work-sign-two-paths.html" id="q-work-half-circle-4-5">
+\begin{align*}
+\mathbf{F}\bigl(\mathbf{r}(t)\bigr)
+\amp =F\bigl(\cos(30^\circ)\,\mathbf{T}
++\sin(30^\circ)\,\mathbf{u}\bigr)\\
+\amp =F\left\langle \tfrac{\sqrt{3}}{2}\sin t-\tfrac{1}{2}\cos t,\
+\tfrac{\sqrt{3}}{2}\cos t+\tfrac{1}{2}\sin t\right\rangle.
+\end{align*}
+</div>
+<div class="para logical" id="q-work-half-circle-4-6">
+<div class="para">Dotting with the velocity, the mixed terms cancel and <span class="process-math">\(\sin^2 t+\cos^2 t=1\)</span> does the rest:</div>
+<div class="displaymath process-math" id="q-work-half-circle-4-6-2">
+\begin{equation*}
+\mathbf{F}\cdot\mathbf{v}
+=FR\left(\tfrac{\sqrt{3}}{2}\sin^2 t-\tfrac{1}{2}\sin t\cos t
++\tfrac{\sqrt{3}}{2}\cos^2 t+\tfrac{1}{2}\sin t\cos t\right)
+=\frac{\sqrt{3}}{2}\,FR,
+\end{equation*}
+</div>
+<div class="para">so</div>
+<div class="displaymath process-math" id="q-work-half-circle-4-6-3">
+\begin{equation*}
+W=\int_0^{\pi}\frac{\sqrt{3}}{2}\,FR\,dt
+=\frac{\sqrt{3}}{2}\,\pi RF,
+\end{equation*}
+</div>
+<div class="para">as before.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-4-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-half-circle-components"><div class="image-box" style="width: 70%; margin-left: 15%; margin-right: 15%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/half-circle-components-diagcess.svg" data-cml="generated/prefigure/half-circle-components-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-half-circle-components-description">
+<div class="para" id="image-half-circle-components-2-1">Coordinate axes with the upper half of a circle centred at the origin O, from A on the negative x axis over the top to B on the positive x axis, with an arrowhead pointing clockwise. At three points of the half circle, on the upper left, at the top and on the upper right, three arrows start: a red arrow F, a green arrow along the tangent in the direction of travel, and a shorter blue arrow along the radius, pointing away from the centre. Faint dashed lines complete the rectangle whose sides are the green and blue arrows and whose diagonal is the red arrow, and a small square marks the right angle between the green and blue arrows. At the top the arrows are labelled F, F cosine thirty degrees times T, and F sine thirty degrees times u. The green arrows all have the same length.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-half-circle-components-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.21<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The force at three points of <span class="process-math">\(C\text{,}\)</span> split into its tangential component <span class="process-math">\(F\cos(30^\circ)\,\mathbf{T}\)</span> (green) and its radial component <span class="process-math">\(F\sin(30^\circ)\,\mathbf{u}\)</span> (blue). The tangential component has the same length everywhere, and it is the only one that does work.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.21"><a tabindex="-1" href="#fig-half-circle-components" title="Copy heading and permalink for Figure 1.4.21" aria-label="Copy heading and permalink for Figure 1.4.21">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="q-work-half-circle-4-8">The radial part <span class="process-math">\(F\sin(30^\circ)\,\mathbf{u}\)</span> is perpendicular to the motion and does no work; only the tangential component counts. Had the force leaned toward the centre instead, the sign of the <span class="process-math">\(\mathbf{u}\)</span> term would flip and the work would be the same. The work is positive because the angle between <span class="process-math">\(\mathbf{F}\)</span> and <span class="process-math">\(\mathbf{T}\)</span> is acute, and it grows with the length of the path: around the whole circle the same argument gives <span class="process-math">\(\sqrt{3}\,\pi RF\neq 0\text{.}\)</span> Unlike the radial field of <a href="sec-vector-fields.html#q-work-sign-two-paths" class="internal" title="Checkpoint 1.4.15: Positive, negative, or zero?">Checkpoint 1.4.15</a>, this force keeps pushing the object along its way, so nothing cancels when the object comes back to where it started.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-half-circle-4-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.19.1"><a tabindex="-1" href="#q-work-half-circle-4" title="Copy heading and permalink for Solution 1.4.19.1" aria-label="Copy heading and permalink for Solution 1.4.19.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Checkpoint 1.4.19: A force at a fixed angle to the path"><a tabindex="-1" href="#q-work-half-circle" title="Copy heading and permalink for Checkpoint 1.4.19: A force at a fixed angle to the path" aria-label="Copy heading and permalink for Checkpoint 1.4.19: A force at a fixed angle to the path">🔗</a></div>
+</article></details>
+<details id="q-work-pendulum" class="exercise exercise-like born-hidden-knowl"><summary class="knowl__link"><h3 class="heading">
+<span class="type">Checkpoint</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.22</span><span class="period heading-divison-mark heading-divison-mark__period">.</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="title">Pulling a pendulum aside.</span>
+</h3></summary>
+<article class="exercise exercise-like knowl__content">
+<div class="introduction" id="q-work-pendulum-2">
+<div class="para" id="q-work-pendulum-2-1">A simple pendulum consists of a small bob of mass <span class="process-math">\(m\)</span> hanging from a cord of length <span class="process-math">\(\ell\)</span> whose mass is negligible. A horizontal force <span class="process-math">\(\mathbf{F}=F\,\mathbf{i}\)</span> moves the bob so slowly that its acceleration is essentially zero; its magnitude <span class="process-math">\(F=\left\lVert\mathbf{F}\right\rVert\)</span> must therefore change with the angle <span class="process-math">\(\theta\)</span> that the cord makes with the vertical. Two other forces act on the bob: gravity, <span class="process-math">\(\mathbf{F}_{\mathrm{G}}=m\mathbf{g}\text{,}\)</span> and the force <span class="process-math">\(\mathbf{F}_{\mathrm{T}}\)</span> that the cord exerts on it. See <a href="sec-vector-fields.html#fig-pendulum-forces" class="internal" title="Figure 1.4.23">Figure 1.4.23</a>.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#q-work-pendulum-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-pendulum-forces"><div class="image-box" style="width: 55%; margin-left: 22.5%; margin-right: 22.5%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/pendulum-forces-diagcess.svg" data-cml="generated/prefigure/pendulum-forces-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-pendulum-forces-description">
+<div class="para" id="image-pendulum-forces-2-1">A cord of length ell hangs from a pivot on the ceiling and makes the angle theta with a dashed vertical line through the pivot. An x axis points right and a short y axis points up from the lowest position A of the bob, directly below the pivot. A dashed arc of the circle of radius ell about the pivot passes through A; the part of it from A up and to the right to a point B is drawn thick and labelled C, with an arrowhead showing that the bob moves from A toward B. The bob sits on C between A and B. Three red arrows start at the bob: F pointing horizontally to the right, F G pointing straight down, and F T pointing along the cord toward the pivot.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-pendulum-forces-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.23<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The bob moves along the arc <span class="process-math">\(C\)</span> from its lowest point <span class="process-math">\(A\)</span> to the point <span class="process-math">\(B\)</span> where the cord makes the angle <span class="process-math">\(\theta_0\)</span> with the vertical. Three forces act on it: the horizontal pull <span class="process-math">\(\mathbf{F}\text{,}\)</span> gravity <span class="process-math">\(\mathbf{F}_{\mathrm{G}}\text{,}\)</span> and the force <span class="process-math">\(\mathbf{F}_{\mathrm{T}}\)</span> of the cord.<div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.23"><a tabindex="-1" href="#fig-pendulum-forces" title="Copy heading and permalink for Figure 1.4.23" aria-label="Copy heading and permalink for Figure 1.4.23">🔗</a></div></figcaption>
+</figure>
+</div>
+<article class="task exercise-like" id="task-pendulum-force"><h4 class="heading"><span class="codenumber">(a)</span></h4>
+<div class="para" id="task-pendulum-force-1-1">Calculate the work done by <span class="process-math">\(\mathbf{F}\)</span> in moving the pendulum from <span class="process-math">\(\theta=0\)</span> to <span class="process-math">\(\theta=\theta_0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="task-pendulum-force-2" class="answer solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Answer</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="answer solution-like knowl__content">
+<div class="para" id="task-pendulum-force-2-1">
+<span class="process-math">\(W_{\mathbf{F}}=mg\ell\left(1-\cos\theta_0\right)\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Answer 1.4.22.a.1"><a tabindex="-1" href="#task-pendulum-force-2" title="Copy heading and permalink for Answer 1.4.22.a.1" aria-label="Copy heading and permalink for Answer 1.4.22.a.1">🔗</a></div>
+</div></details>
+<details id="task-pendulum-force-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para logical" id="task-pendulum-force-3-1">
+<div class="para">
+<dfn class="terminology">The path.</dfn> We put the origin at the lowest position <span class="process-math">\(A\)</span> of the bob, with <span class="process-math">\(x\)</span> to the right and <span class="process-math">\(y\)</span> up, so the pivot is at <span class="process-math">\((0,\ell)\text{.}\)</span> When the cord makes the angle <span class="process-math">\(\theta\)</span> with the vertical, the bob is <span class="process-math">\(\ell\sin\theta\)</span> to the right of the vertical line through the pivot and <span class="process-math">\(\ell\cos\theta\)</span> below the pivot, so its height above <span class="process-math">\(A\)</span> is <span class="process-math">\(y=\ell-\ell\cos\theta\text{;}\)</span> see <a href="sec-vector-fields.html#fig-pendulum-balance" class="internal" title="Figure 1.4.24">Figure 1.4.24</a>. We use the angle <span class="process-math">\(\theta\)</span> itself as the parameter, in the role of <span class="process-math">\(t\text{:}\)</span>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-pendulum-balance.html" id="task-pendulum-force-3-1-14">
+\begin{equation*}
+\mathbf{r}(\theta)
+=\left\langle \ell\sin\theta,\ \ell-\ell\cos\theta\right\rangle,
+\qquad 0\le\theta\le\theta_0,
+\end{equation*}
+</div>
+<div class="para">from <span class="process-math">\(A=\mathbf{r}(0)=(0,0)\)</span> to <span class="process-math">\(B=\mathbf{r}(\theta_0)\text{.}\)</span> The velocity is</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-pendulum-balance.html" id="task-pendulum-force-3-1-17">
+\begin{equation*}
+\mathbf{v}(\theta)=\frac{d\mathbf{r}}{d\theta}
+=\left\langle \ell\cos\theta,\ \ell\sin\theta\right\rangle.
+\end{equation*}
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="task-pendulum-force-3-2">
+<div class="para">
+<dfn class="terminology">The forces.</dfn> Write <span class="process-math">\(F_{\mathrm{T}}\)</span> for the magnitude <span class="process-math">\(\left\lVert\mathbf{F}_{\mathrm{T}}\right\rVert\text{.}\)</span> The force of the cord points along the cord from the bob toward the pivot, so</div>
+<div class="displaymath process-math" id="task-pendulum-force-3-2-4">
+\begin{equation*}
+\mathbf{F}=\left\langle F,\ 0\right\rangle,\qquad
+\mathbf{F}_{\mathrm{G}}=\left\langle 0,\ -mg\right\rangle,\qquad
+\mathbf{F}_{\mathrm{T}}=\left\langle -F_{\mathrm{T}}\sin\theta,\
+F_{\mathrm{T}}\cos\theta\right\rangle.
+\end{equation*}
+</div>
+<div class="para">The acceleration is essentially zero, so the three forces balance at every instant, <span class="process-math">\(\mathbf{F}+\mathbf{F}_{\mathrm{G}}+\mathbf{F}_{\mathrm{T}}
+=\mathbf{0}\text{,}\)</span> which in components reads</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-pendulum-balance.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/eq-work-differential.html" id="task-pendulum-force-3-3">
+\begin{align*}
+\mathbf{i}:\quad \amp F-F_{\mathrm{T}}\sin\theta=0,\\
+\mathbf{j}:\quad \amp F_{\mathrm{T}}\cos\theta-mg=0.
+\end{align*}
+</div>
+<div class="para logical" id="task-pendulum-force-3-4">
+<div class="para">Hence <span class="process-math">\(F_{\mathrm{T}}=\dfrac{mg}{\cos\theta}\)</span> and <span class="process-math">\(F=mg\tan\theta\text{,}\)</span> and along <span class="process-math">\(C\)</span>
+</div>
+<div class="displaymath process-math" id="task-pendulum-force-3-4-4">
+\begin{equation*}
+\mathbf{F}\bigl(\mathbf{r}(\theta)\bigr)
+=\left\langle mg\tan\theta,\ 0\right\rangle,\qquad
+\mathbf{F}_{\mathrm{T}}\bigl(\mathbf{r}(\theta)\bigr)
+=\left\langle -mg\tan\theta,\ mg\right\rangle.
+\end{equation*}
+</div>
+<div class="para">In terms of position, <span class="process-math">\(\tan\theta=\dfrac{x}{\ell-y}\text{,}\)</span> so <span class="process-math">\(\mathbf{F}(x,y)
+=\left\langle \dfrac{mg\,x}{\ell-y},\ 0\right\rangle\)</span> is a genuine force field; we only ever need it along <span class="process-math">\(C\text{.}\)</span>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<figure class="figure figure-like" id="fig-pendulum-balance"><div class="image-box" style="width: 60%; margin-left: 20%; margin-right: 20%;">
+<div class="ChemAccess-element" data-src="generated/prefigure/pendulum-balance-diagcess.svg" data-cml="generated/prefigure/pendulum-balance-annotations.xml"></div>
+<details class="instructions diagcess__instructions"><summary>Diagram Exploration Keyboard Controls</summary><div class="diagcess-navigation-controls"><table>
+<thead><tr>
+<th>Key</th>
+<th>Action</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>Enter, A</td>
+<td>Activate keyboard driven exploration</td>
+</tr>
+<tr>
+<td>B</td>
+<td>Activate menu driven exploration</td>
+</tr>
+<tr>
+<td>Escape</td>
+<td>Leave exploration mode</td>
+</tr>
+<tr>
+<td>Cursor down</td>
+<td>Explore next lower level</td>
+</tr>
+<tr>
+<td>Cursor up</td>
+<td>Explore next upper level</td>
+</tr>
+<tr>
+<td>Cursor right</td>
+<td>Explore next element on level</td>
+</tr>
+<tr>
+<td>Cursor left</td>
+<td>Explore previous element on level</td>
+</tr>
+<tr>
+<td>X</td>
+<td>Toggle expert mode</td>
+</tr>
+<tr>
+<td>W</td>
+<td>Extra details if available</td>
+</tr>
+<tr>
+<td>Space</td>
+<td>Repeat speech</td>
+</tr>
+<tr>
+<td>M</td>
+<td>Activate step magnification</td>
+</tr>
+<tr>
+<td>Comma</td>
+<td>Activate direct magnification</td>
+</tr>
+<tr>
+<td>N</td>
+<td>Deactivate magnification</td>
+</tr>
+<tr>
+<td>Z</td>
+<td>Toggle subtitles</td>
+</tr>
+<tr>
+<td>C</td>
+<td>Cycle contrast settings</td>
+</tr>
+<tr>
+<td>T</td>
+<td>Monochrome colours</td>
+</tr>
+<tr>
+<td>L</td>
+<td>Toggle language (if available)</td>
+</tr>
+<tr>
+<td>K</td>
+<td>Kill current sound</td>
+</tr>
+<tr>
+<td>Y</td>
+<td>Stop sound output</td>
+</tr>
+<tr>
+<td>O</td>
+<td>Start and stop sonification</td>
+</tr>
+<tr>
+<td>P</td>
+<td>Repeat sonification output</td>
+</tr>
+</tbody>
+</table></div></details><details class="image-description" aria-live="polite"><summary title="details"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe88e;</span></summary><div id="image-pendulum-balance-description">
+<div class="para" id="image-pendulum-balance-2-1">The pivot is at the point zero, ell, on a dashed vertical line, and the lowest point A of the bob is at the origin on the x axis. The cord runs from the pivot to the bob at the angle theta with the vertical, and the bob sits on a circular arc through A. Dotted lines and dimension arrows show that the bob is ell sine theta to the right of the vertical line, a height ell minus ell cosine theta above A, and ell cosine theta below the pivot. Red arrows at the bob show F pointing right, F G pointing down, and F T pointing along the cord toward the pivot; two dashed red arrows show the components of F T, one of size F T sine theta pointing left and one of size F T cosine theta pointing up. A green arrow T is tangent to the arc, pointing up and to the right, and a small square marks the right angle between T and the cord.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#image-pendulum-balance-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+</div></details>
+</div>
+<figcaption><span class="type">Figure</span><span class="space heading-divison-mark heading-divison-mark__space"> </span><span class="codenumber">1.4.24<span class="period heading-divison-mark heading-divison-mark__period">.</span></span><span class="space heading-divison-mark heading-divison-mark__space"> </span>The bob at the angle <span class="process-math">\(\theta\text{,}\)</span> with its coordinates. The dashed components of <span class="process-math">\(\mathbf{F}_{\mathrm{T}}\)</span> cancel <span class="process-math">\(\mathbf{F}\)</span> and <span class="process-math">\(\mathbf{F}_{\mathrm{G}}\text{,}\)</span> and the cord is perpendicular to the direction of travel <span class="process-math">\(\mathbf{T}\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Figure 1.4.24"><a tabindex="-1" href="#fig-pendulum-balance" title="Copy heading and permalink for Figure 1.4.24" aria-label="Copy heading and permalink for Figure 1.4.24">🔗</a></div></figcaption>
+</figure>
+<div class="para" id="task-pendulum-force-3-6">
+<dfn class="terminology">The work.</dfn> By <a href="sec-vector-fields.html#subsec-work-force-field-5-4" class="xref" data-knowl="./knowl/xref/eq-work-parametrized.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.9">(1.4.9)</a>,<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/fig-pendulum-balance.html ./knowl/xref/eq-work-parametrized.html ./knowl/xref/eq-work-differential.html" id="task-pendulum-force-3-7">
+\begin{align*}
+W_{\mathbf{F}} \amp =\int_C\mathbf{F}\cdot d\mathbf{r}
+=\int_0^{\theta_0}\left\langle mg\tan\theta,\ 0\right\rangle
+\cdot\left\langle \ell\cos\theta,\ \ell\sin\theta\right\rangle
+d\theta\\
+\amp =mg\ell\int_0^{\theta_0}\frac{\sin\theta}{\cos\theta}\,
+\cos\theta\,d\theta
+=mg\ell\int_0^{\theta_0}\sin\theta\,d\theta\\
+\amp =mg\ell\Bigl[-\cos\theta\Bigr]_0^{\theta_0}
+=mg\ell\left(1-\cos\theta_0\right).
+\end{align*}
+</div>
+<div class="para" id="task-pendulum-force-3-8">In the differential form <a href="sec-vector-fields.html#subsec-work-force-field-10-4" class="xref" data-knowl="./knowl/xref/eq-work-differential.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.10">(1.4.10)</a> this is the same computation: <span class="process-math">\(M=mg\tan\theta\text{,}\)</span> <span class="process-math">\(N=0\)</span> and <span class="process-math">\(dx=\ell\cos\theta\,d\theta\text{,}\)</span> so <span class="process-math">\(W_{\mathbf{F}}=\int_C M\,dx
+=\int_0^{\theta_0}mg\ell\sin\theta\,d\theta\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-force-3-8" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.22.a.1"><a tabindex="-1" href="#task-pendulum-force-3" title="Copy heading and permalink for Solution 1.4.22.a.1" aria-label="Copy heading and permalink for Solution 1.4.22.a.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 1.4.22.a"><a tabindex="-1" href="#task-pendulum-force" title="Copy heading and permalink for Task 1.4.22.a" aria-label="Copy heading and permalink for Task 1.4.22.a">🔗</a></div>
+</article>
+<article class="task exercise-like" id="task-pendulum-gravity-cord"><h4 class="heading"><span class="codenumber">(b)</span></h4>
+<div class="para" id="task-pendulum-gravity-cord-1-1">Calculate the work done by the gravitational force <span class="process-math">\(\mathbf{F}_{\mathrm{G}}\)</span> and the work done by the force <span class="process-math">\(\mathbf{F}_{\mathrm{T}}\)</span> of the cord over the same motion.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-1-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="solutions">
+<details id="task-pendulum-gravity-cord-2" class="answer solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Answer</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="answer solution-like knowl__content">
+<div class="para" id="task-pendulum-gravity-cord-2-1">
+<span class="process-math">\(W_{\mathrm{G}}=-mg\ell\left(1-\cos\theta_0\right)\)</span> and <span class="process-math">\(W_{\mathrm{T}}=0\text{.}\)</span><div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-2-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Answer 1.4.22.b.1"><a tabindex="-1" href="#task-pendulum-gravity-cord-2" title="Copy heading and permalink for Answer 1.4.22.b.1" aria-label="Copy heading and permalink for Answer 1.4.22.b.1">🔗</a></div>
+</div></details>
+<details id="task-pendulum-gravity-cord-3" class="solution solution-like born-hidden-knowl"><summary class="knowl__link"><span class="type">Solution</span><span class="period heading-divison-mark heading-divison-mark__period">.</span></summary>
+<div class="solution solution-like knowl__content">
+<div class="para" id="task-pendulum-gravity-cord-3-1">We use the parametrization and the forces found in part (a).<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-3-1" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="task-pendulum-gravity-cord-3-2">
+<dfn class="terminology">Gravity.</dfn> The force <span class="process-math">\(\mathbf{F}_{\mathrm{G}}=\left\langle 0,\ -mg\right\rangle\)</span> is constant, and<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-3-2" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/section-conservative-fields.html ./knowl/xref/eq-work-Tds.html ./knowl/xref/fig-pendulum-balance.html" id="task-pendulum-gravity-cord-3-3">
+\begin{align*}
+W_{\mathrm{G}} \amp =\int_C\mathbf{F}_{\mathrm{G}}\cdot d\mathbf{r}
+=\int_0^{\theta_0}\left\langle 0,\ -mg\right\rangle
+\cdot\left\langle \ell\cos\theta,\ \ell\sin\theta\right\rangle
+d\theta\\
+\amp =-mg\ell\int_0^{\theta_0}\sin\theta\,d\theta
+=-mg\ell\left(1-\cos\theta_0\right).
+\end{align*}
+</div>
+<div class="para" id="task-pendulum-gravity-cord-3-4">The answer is <span class="process-math">\(-mg\)</span> times the height <span class="process-math">\(\ell\left(1-\cos\theta_0\right)\)</span> gained by the bob, and the shape of the path played no role beyond that. Gravity is one of the fields, studied in <a href="section-conservative-fields.html" class="internal" title="Section 1.5: Path Independence, Conservative Fields, and Potential Functions">Section 1.5</a>, whose line integrals depend only on the endpoints.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-3-4" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para logical" id="task-pendulum-gravity-cord-3-5">
+<div class="para">
+<dfn class="terminology">The cord.</dfn> Here the integrand vanishes:</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-Tds.html ./knowl/xref/fig-pendulum-balance.html" id="task-pendulum-gravity-cord-3-5-2">
+\begin{equation*}
+\mathbf{F}_{\mathrm{T}}\cdot\mathbf{v}
+=\frac{mg}{\cos\theta}
+\left\langle -\sin\theta,\ \cos\theta\right\rangle
+\cdot\left\langle \ell\cos\theta,\ \ell\sin\theta\right\rangle
+=\frac{mg\ell}{\cos\theta}
+\left(-\sin\theta\cos\theta+\cos\theta\sin\theta\right)=0,
+\end{equation*}
+</div>
+<div class="para">so</div>
+<div class="displaymath process-math" data-contains-math-knowls="./knowl/xref/eq-work-Tds.html ./knowl/xref/fig-pendulum-balance.html" id="task-pendulum-gravity-cord-3-5-3">
+\begin{equation*}
+W_{\mathrm{T}}=\int_C\mathbf{F}_{\mathrm{T}}\cdot d\mathbf{r}
+=\int_0^{\theta_0}0\,d\theta=0.
+\end{equation*}
+</div>
+<div class="para">In the form <a href="sec-vector-fields.html#subsec-work-force-field-4-8" class="xref" data-knowl="./knowl/xref/eq-work-Tds.html" data-reveal-label="Reveal" data-close-label="Close" title="Equation 1.4.6">(1.4.6)</a> this is immediate: the cord lies along a radius of the circular arc <span class="process-math">\(C\text{,}\)</span> so <span class="process-math">\(\mathbf{F}_{\mathrm{T}}\)</span> is perpendicular to <span class="process-math">\(\mathbf{T}\)</span> at every point (<a href="sec-vector-fields.html#fig-pendulum-balance" class="internal" title="Figure 1.4.24">Figure 1.4.24</a>), even though its magnitude <span class="process-math">\(mg/\cos\theta\)</span> keeps changing.</div>
+<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-3-5" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="para" id="task-pendulum-gravity-cord-3-6">
+<dfn class="terminology">A check.</dfn> <span class="process-math">\(W_{\mathbf{F}}+W_{\mathrm{G}}+W_{\mathrm{T}}
+=mg\ell\left(1-\cos\theta_0\right)-mg\ell\left(1-\cos\theta_0\right)+0
+=0\text{,}\)</span> as it must be: the net force is the zero vector at every point of <span class="process-math">\(C\text{,}\)</span> so its line integral is zero.<div class="autopermalink" aria-hidden="true" data-description="Paragraph"><a tabindex="-1" href="#task-pendulum-gravity-cord-3-6" title="Copy heading and permalink for Paragraph" aria-label="Copy heading and permalink for Paragraph">🔗</a></div>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Solution 1.4.22.b.1"><a tabindex="-1" href="#task-pendulum-gravity-cord-3" title="Copy heading and permalink for Solution 1.4.22.b.1" aria-label="Copy heading and permalink for Solution 1.4.22.b.1">🔗</a></div>
+</div></details>
+</div>
+<div class="autopermalink" aria-hidden="true" data-description="Task 1.4.22.b"><a tabindex="-1" href="#task-pendulum-gravity-cord" title="Copy heading and permalink for Task 1.4.22.b" aria-label="Copy heading and permalink for Task 1.4.22.b">🔗</a></div>
+</article><div class="autopermalink" aria-hidden="true" data-description="Checkpoint 1.4.22: Pulling a pendulum aside"><a tabindex="-1" href="#q-work-pendulum" title="Copy heading and permalink for Checkpoint 1.4.22: Pulling a pendulum aside" aria-label="Copy heading and permalink for Checkpoint 1.4.22: Pulling a pendulum aside">🔗</a></div>
+</article></details><div class="autopermalink" aria-hidden="true" data-description="Subsection 1.4.4: Concept Check"><a tabindex="-1" href="#subsec-work-exploration" title="Copy heading and permalink for Subsection 1.4.4: Concept Check" aria-label="Copy heading and permalink for Subsection 1.4.4: Concept Check">🔗</a></div>
+</section><div class="autopermalink" aria-hidden="true" data-description="Section 1.4: Vector Fields and Line Integrals"><a tabindex="-1" href="#sec-vector-fields" title="Copy heading and permalink for Section 1.4: Vector Fields and Line Integrals" aria-label="Copy heading and permalink for Section 1.4: Vector Fields and Line Integrals">🔗</a></div>
+</section>
+</div>
+<div id="ptx-content-footer" class="ptx-content-footer">
+<a class="previous-button button" href="sec-line-integrals.html" title="Previous"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cb;</span><span class="name">Prev</span></a><a class="top-button button" href="#" title="Top"><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5ce;</span><span class="name">Top</span></a><a class="next-button button" href="section-conservative-fields.html" title="Next"><span class="name">Next</span><span class="icon material-symbols-outlined" aria-hidden="true">&#xe5cc;</span></a>
+</div></main>
+</div>
+<div id="ptx-page-footer" class="ptx-page-footer">
+<a class="pretext-link" href="https://pretextbook.org" title="PreTeXt"><div class="logo"><svg xmlns="http://www.w3.org/2000/svg" height="100%" viewBox="338 3000 8772 6866" role="img"><title>PreTeXt logo</title><g style="stroke-width:.025in; stroke:currentColor; fill:none"><polyline points="472,3590 472,9732 " style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round; "></polyline><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,9448 A 4660 4660  0  0  1  8598  9259"></path><path style="stroke-width:174;stroke-linecap:butt;" d="M 4488,9685 A 4228 4228  0  0  0   472  9732"></path><path style="stroke-width:126;stroke-linecap:butt;" d="M 4724,3590 A 4241 4241  0  0  1  8598  3496"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,3496  A 4241 4241  0  0  1  4724  3590"></path><path style="stroke-width:126;stroke-linecap:round;" d="M 850,9259  A 4507 4507  0  0  1  4724  9448"></path><polyline points="5385,4299 4062,8125" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8598,3496 8598,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="850,3496 850,9259" style="stroke-width:126; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="4960,9685 4488,9685" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="3070,4582 1889,6141 3070,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="6418,4582 7600,6141 6418,7700" style="stroke-width:300; stroke-linejoin:miter; stroke-linecap:round;"></polyline><polyline points="8976,3590 8976,9732" style="stroke-width:174; stroke-linejoin:miter; stroke-linecap:round;"></polyline><path style="stroke-width:174;stroke-linecap:butt;" d="M 4960,9685 A 4228 4228  0  0  1  8976  9732"></path></g></svg></div></a><a class="runestone-link" href="https://runestone.academy" title="Runestone Academy"><img class="logo" src="https://runestone.academy/runestone/static/images/RAIcon_cropped.png" alt="Runstone Academy logo"></a><a class="mathjax-link" href="https://www.mathjax.org" title="MathJax"><img class="logo" src="https://www.mathjax.org/badge/badge-square-2.png" alt="MathJax logo"></a>
+</div>
+<!--Start: Google Global Site Tag code--><!--*** DO NOT COPY ANOTHER PROJECT'S MAGIC NUMBERS/ID ***--><!--***           GET YOUR OWN FROM GOOGLE             ***-->
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-HLPGGP7XJ2"></script><script>  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-HLPGGP7XJ2');
+</script><!--End: Google Global Site Tag code--><script>diagcess.Base.init()</script><script src="external/math-input-palette.js"></script><script src="external/dynamic-solutions.js"></script><script src="external/custom.js"></script>
+</body>
+</html>

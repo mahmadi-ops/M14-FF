@@ -1,0 +1,117 @@
+{
+ "book": {
+  "pages": 205,
+  "pdf": "math14-course-notes.pdf",
+  "title": "MATH 14 Course Notes"
+ },
+ "sections": {
+  "sec-arc-length.html": {
+   "number": "1.2",
+   "pages": 11,
+   "pdf": "section-pdfs/sec-arc-length.pdf",
+   "title": "Arc Length of a Curve"
+  },
+  "sec-line-integrals.html": {
+   "number": "1.3",
+   "pages": 15,
+   "pdf": "section-pdfs/sec-line-integrals.pdf",
+   "title": "Line Integrals"
+  },
+  "sec-parametrization.html": {
+   "number": "1.1",
+   "pages": 14,
+   "pdf": "section-pdfs/sec-parametrization.pdf",
+   "title": "Parametrization of Curves"
+  },
+  "sec-vector-fields.html": {
+   "number": "1.4",
+   "pages": 16,
+   "pdf": "section-pdfs/sec-vector-fields.pdf",
+   "title": "Vector Fields and Line Integrals"
+  },
+  "section-conservative-fields.html": {
+   "number": "1.5",
+   "pages": 16,
+   "pdf": "section-pdfs/section-conservative-fields.pdf",
+   "title": "Path Independence, Conservative Fields, and Potential Functions"
+  },
+  "section-divergence-theorem.html": {
+   "number": "3.3",
+   "pages": 7,
+   "pdf": "section-pdfs/section-divergence-theorem.pdf",
+   "title": "The Divergence Theorem"
+  },
+  "section-double-integrals-general-regions.html": {
+   "number": "2.2",
+   "pages": 10,
+   "pdf": "section-pdfs/section-double-integrals-general-regions.pdf",
+   "title": "Double Integrals Over General Regions and Area by Double Integration"
+  },
+  "section-double-integrals-polar-form.html": {
+   "number": "2.4",
+   "pages": 9,
+   "pdf": "section-pdfs/section-double-integrals-polar-form.pdf",
+   "title": "Double Integrals in Polar Form"
+  },
+  "section-double-integrals-rectangles.html": {
+   "number": "2.1",
+   "pages": 10,
+   "pdf": "section-pdfs/section-double-integrals-rectangles.pdf",
+   "title": "Double and Iterated Integrals Over Rectangles"
+  },
+  "section-greens-theorem.html": {
+   "number": "3.1",
+   "pages": 20,
+   "pdf": "section-pdfs/section-greens-theorem.pdf",
+   "title": "Green\u2019s Theorem in the Plane"
+  },
+  "section-jacobian-substitution.html": {
+   "number": "2.9",
+   "pages": 11,
+   "pdf": "section-pdfs/section-jacobian-substitution.pdf",
+   "title": "Substitution in Multiple Integrals and the Jacobian Determinant"
+  },
+  "section-mass-center-of-mass.html": {
+   "number": "2.8",
+   "pages": 10,
+   "pdf": "section-pdfs/section-mass-center-of-mass.pdf",
+   "title": "Applications: Mass and Center of Mass"
+  },
+  "section-polar-coordinates.html": {
+   "number": "2.3",
+   "pages": 8,
+   "pdf": "section-pdfs/section-polar-coordinates.pdf",
+   "title": "Polar Coordinates and Graphing Polar Equations"
+  },
+  "section-stokes-theorem.html": {
+   "number": "3.2",
+   "pages": 13,
+   "pdf": "section-pdfs/section-stokes-theorem.pdf",
+   "title": "Stokes\u2019 Theorem"
+  },
+  "section-surface-integrals.html": {
+   "number": "2.10",
+   "pages": 13,
+   "pdf": "section-pdfs/section-surface-integrals.pdf",
+   "title": "Surface Integrals: Flux Through a Surface"
+  },
+  "section-triple-integrals-cylindrical.html": {
+   "number": "2.6",
+   "pages": 8,
+   "pdf": "section-pdfs/section-triple-integrals-cylindrical.pdf",
+   "title": "Triple Integrals in Cylindrical Coordinates"
+  },
+  "section-triple-integrals-rectangular.html": {
+   "number": "2.5",
+   "pages": 9,
+   "pdf": "section-pdfs/section-triple-integrals-rectangular.pdf",
+   "title": "Triple Integrals in Rectangular Coordinates"
+  },
+  "section-triple-integrals-spherical.html": {
+   "number": "2.7",
+   "pages": 9,
+   "pdf": "section-pdfs/section-triple-integrals-spherical.pdf",
+   "title": "Triple Integrals in Spherical Coordinates"
+  }
+ }
+}
